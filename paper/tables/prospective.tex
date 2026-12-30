@@ -1,0 +1,21 @@
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{4}{c}{Symbolic grid} & \multicolumn{4}{c}{RGB pixels} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Environment & \makecell{ACS2-ego\\+ prior} & \makecell{ACS2-ego\\no prior} & \makecell{XCSR\\+ prior} & \makecell{XCSR\\no prior} & \makecell{ACS2-ego\\+ prior} & \makecell{ACS2-ego\\no prior} & \makecell{XCSR\\+ prior} & \makecell{XCSR\\no prior} \\
+\midrule
+Empty 5x5 & 100.0 (5.0) & 100.0 (5.0) & 100.0 (5.0) & 100.0 (5.0) & 100.0 (6.0) & 100.0 (5.0) & 100.0 (6.0) & 100.0 (5.0) \\
+Empty 8x8 & 100.0 (11.0) & 100.0 (11.0) & 100.0 (11.0) & 100.0 (11.0) & 100.0 (11.0) & 100.0 (11.0) & 100.0 (11.0) & 100.0 (11.0) \\
+Empty 16x16 & 100.0 (27.0) & 100.0 (27.0) & 100.0 (27.0) & 100.0 (27.0) & 100.0 (27.0) & 100.0 (27.0) & 100.0 (27.0) & 100.0 (27.0) \\
+DoorKey 5x5 & 100.0 (26.4) & 100.0 (14.9) & 100.0 (26.7) & 100.0 (15.0) & 100.0 (21.8) & 100.0 (14.4) & 100.0 (21.8) & 100.0 (14.4) \\
+DoorKey 6x6 & 100.0 (34.4) & 100.0 (17.7) & 100.0 (34.6) & 100.0 (17.8) & 100.0 (26.7) & 100.0 (17.4) & 100.0 (26.7) & 100.0 (17.4) \\
+DoorKey 8x8 & 100.0 (57.1) & 100.0 (24.0) & 100.0 (57.2) & 100.0 (24.0) & 100.0 (42.5) & 100.0 (23.8) & 100.0 (42.4) & 100.0 (23.8) \\
+Unlock & 100.0 (21.5) & 100.0 (14.1) & 100.0 (21.5) & 100.0 (14.2) & 100.0 (15.9) & 100.0 (14.1) & 100.0 (16.0) & 100.0 (14.2) \\
+SimpleCrossing S9N1 & 100.0 (61.5) & 100.0 (40.8) & 100.0 (62.0) & 100.0 (42.5) & 100.0 (74.5) & 100.0 (43.2) & 100.0 (74.3) & 100.0 (43.2) \\
+Four Rooms & 59.2 (23.5) & 64.0 (21.6) & 61.6 (26.6) & 70.0 (28.1) & 49.2 (20.1) & 66.8 (25.2) & 49.6 (19.3) & 66.8 (25.2) \\
+\midrule
+C1: S1 check 16/16 on 5/5 seeds &  & yes &  & yes &  & yes &  & yes \\
+C2: $\geq$95\,\% on the 8 non-FourRooms worlds &  & yes &  & yes &  & yes &  & yes \\
+C3: no prior $\leq$ steps, $\geq$ FourRooms &  & yes &  & yes &  & yes &  & yes \\
+\bottomrule
+\end{tabular}

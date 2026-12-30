@@ -1,0 +1,20 @@
+\begin{tabular}{lccccccc}
+\toprule
+& \multicolumn{2}{c}{Symbolic grid} & \multicolumn{2}{c}{RGB pixels} & \multicolumn{2}{c}{PPO (symbolic)} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Environment & ACS2 & XCSR & ACS2 & XCSR & sampled & argmax & Random \\
+\midrule
+Empty 5x5 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 60.0 $\pm$ 54.8 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 60.0 $\pm$ 54.8 & 42.0 $\pm$ 6.2 \\
+Empty 8x8 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 60.0 $\pm$ 54.8 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 24.0 $\pm$ 9.3 \\
+Empty 16x16 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 60.0 $\pm$ 54.8 & 100.0 $\pm$ 0.0 & 59.2 $\pm$ 54.1 & 0.0 $\pm$ 0.0 & 11.2 $\pm$ 5.9 \\
+DoorKey 5x5 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 60.0 $\pm$ 54.8 & 90.8 $\pm$ 20.6 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 8.4 $\pm$ 3.8 \\
+DoorKey 6x6 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 60.0 $\pm$ 54.8 & 100.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 7.2 $\pm$ 3.3 \\
+DoorKey 8x8 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 60.0 $\pm$ 54.8 & 100.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 2.8 $\pm$ 3.9 \\
+Unlock & 98.0 $\pm$ 4.5 & 98.0 $\pm$ 4.5 & 65.6 $\pm$ 48.1 & 100.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 5.2 $\pm$ 5.0 \\
+SimpleCrossing S9N1 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 60.0 $\pm$ 54.8 & 100.0 $\pm$ 0.0 & 11.2 $\pm$ 6.6 & 3.2 $\pm$ 2.7 & 6.4 $\pm$ 4.8 \\
+Four Rooms & 63.2 $\pm$ 9.4 & 63.6 $\pm$ 7.9 & 36.8 $\pm$ 21.9 & 49.2 $\pm$ 16.5 & 4.8 $\pm$ 2.3 & 2.4 $\pm$ 0.9 & 3.2 $\pm$ 3.0 \\
+\midrule
+S1 rules (min--max) & 111--114 & 45--60 & 110--118 & 39--59 & \multicolumn{2}{c}{193{,}736 weights} & -- \\
+Seeds with S1 sanity 16/16 & 5/5 & 5/5 & 3/5 & 5/5 & \multicolumn{2}{c}{--} & -- \\
+\bottomrule
+\end{tabular}

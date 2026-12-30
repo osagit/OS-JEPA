@@ -1,0 +1,604 @@
+{
+ "meta": {
+  "command": "python diagnostics/lava_crossing/run_diagnostic.py --checkpoint-root artifacts/logs",
+  "environments": [
+   "MiniGrid-LavaCrossingS9N1-v0",
+   "MiniGrid-LavaGapS5-v0"
+  ],
+  "variants": [
+   "full_acs2_ego_no_prior",
+   "full_acs2_ego"
+  ],
+  "training_seeds": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "test_seeds": [
+   300,
+   349
+  ],
+  "checkpoint_root": "artifacts/logs",
+  "rgb_highlight": false,
+  "rarity_threshold": 0.35,
+  "std": "sample standard deviation across training seeds (ddof=1)",
+  "torch": "2.15.0",
+  "python": "3.13.2",
+  "gymnasium": "1.4.0",
+  "minigrid": "3.3.0",
+  "platform": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "device": "cpu",
+  "git_commit": "e2464d59b7ece3f56fa968d1f218cf4584f62f6a61a089381c568c92cd4ee779",
+  "wall_time_s": 12.456363875000534
+ },
+ "results": {
+  "symbolic": {
+   "checkpoint_sha256": {
+    "7": "e9793cd6d5be5b871d62e35f7356be4398e1e62905092b875cf28810157f42c3",
+    "5": "ab86f7c325f45765622ca5dc7cad113e41520c4be9aaf4ede1a8e2ccfc2fd2ce",
+    "9": "3019a8724fbc4f5bfab3b8a9285de38f7efb27691e9cf49d341d495260c60923",
+    "8": "c599e0cf464f68aa5f6c5a57a1eb5484af7ef52e5315f13edcdfc2765f3c0c87",
+    "6": "0b9a500a3506cde46596425b139f50011b4cb02b08feef63579eaab1d8bdf475"
+   },
+   "variants": {
+    "MiniGrid-LavaCrossingS9N1-v0|full_acs2_ego_no_prior": {
+     "per_seed": {
+      "5": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "6": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "7": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "8": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "9": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      }
+     },
+     "aggregate": {
+      "success_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "lava_death_pct": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "timeout_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "mean_steps_success": {
+       "mean": null,
+       "std": null,
+       "n": 0
+      },
+      "lava_detected_at_reset_pct": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "pooled_mean_steps_success": null,
+      "native_max_steps": 324
+     }
+    },
+    "MiniGrid-LavaCrossingS9N1-v0|full_acs2_ego": {
+     "per_seed": {
+      "5": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "6": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "7": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "8": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "9": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      }
+     },
+     "aggregate": {
+      "success_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "lava_death_pct": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "timeout_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "mean_steps_success": {
+       "mean": null,
+       "std": null,
+       "n": 0
+      },
+      "lava_detected_at_reset_pct": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "pooled_mean_steps_success": null,
+      "native_max_steps": 324
+     }
+    },
+    "MiniGrid-LavaGapS5-v0|full_acs2_ego_no_prior": {
+     "per_seed": {
+      "5": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "6": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "7": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "8": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "9": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      }
+     },
+     "aggregate": {
+      "success_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "lava_death_pct": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "timeout_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "mean_steps_success": {
+       "mean": null,
+       "std": null,
+       "n": 0
+      },
+      "lava_detected_at_reset_pct": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "pooled_mean_steps_success": null,
+      "native_max_steps": 100
+     }
+    },
+    "MiniGrid-LavaGapS5-v0|full_acs2_ego": {
+     "per_seed": {
+      "5": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "6": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "7": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "8": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      },
+      "9": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 100.0
+      }
+     },
+     "aggregate": {
+      "success_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "lava_death_pct": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "timeout_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "mean_steps_success": {
+       "mean": null,
+       "std": null,
+       "n": 0
+      },
+      "lava_detected_at_reset_pct": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "pooled_mean_steps_success": null,
+      "native_max_steps": 100
+     }
+    }
+   }
+  },
+  "rgb": {
+   "checkpoint_sha256": {
+    "7": "73e6ab196d56227fa79494d97eaf8172880bea48b44cf80cf1a204035c02c2a9",
+    "8": "68df99afaad654a36e7966c7484bef9889ac2078cadca36eafea2e00003e5f9b",
+    "6": "e701e1d86bd8236a8b9f76f31f8e3c71d81aa1d41a3460c572c8d3a894915f96",
+    "5": "76ea8a1ad2ada2ba591b9758f1c7e2610c73b497dbcd3ad112cf89923d420c85",
+    "9": "0c68e758e5e9d88be84addba3cc24893b354b5bc530f7bbcab2f4daa270c893f"
+   },
+   "variants": {
+    "MiniGrid-LavaCrossingS9N1-v0|full_acs2_ego_no_prior": {
+     "per_seed": {
+      "5": {
+       "success_pct": 6.0,
+       "lava_death_pct": 94.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": 13,
+       "lava_detected_at_reset_pct": 0.0
+      },
+      "6": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 56.0
+      },
+      "7": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 60.0
+      },
+      "8": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 66.0
+      },
+      "9": {
+       "success_pct": 6.0,
+       "lava_death_pct": 94.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": 13,
+       "lava_detected_at_reset_pct": 0.0
+      }
+     },
+     "aggregate": {
+      "success_pct": {
+       "mean": 2.4,
+       "std": 3.286335345030997,
+       "n": 5
+      },
+      "lava_death_pct": {
+       "mean": 97.6,
+       "std": 3.286335345030997,
+       "n": 5
+      },
+      "timeout_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "mean_steps_success": {
+       "mean": 13,
+       "std": 0.0,
+       "n": 2
+      },
+      "lava_detected_at_reset_pct": {
+       "mean": 36.4,
+       "std": 33.41855771872868,
+       "n": 5
+      },
+      "pooled_mean_steps_success": 13,
+      "native_max_steps": 324
+     }
+    },
+    "MiniGrid-LavaCrossingS9N1-v0|full_acs2_ego": {
+     "per_seed": {
+      "5": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 0.0
+      },
+      "6": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 56.0
+      },
+      "7": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 60.0
+      },
+      "8": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 66.0
+      },
+      "9": {
+       "success_pct": 24.0,
+       "lava_death_pct": 76.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": 67.58333333333333,
+       "lava_detected_at_reset_pct": 0.0
+      }
+     },
+     "aggregate": {
+      "success_pct": {
+       "mean": 4.8,
+       "std": 10.73312629199899,
+       "n": 5
+      },
+      "lava_death_pct": {
+       "mean": 95.2,
+       "std": 10.73312629199899,
+       "n": 5
+      },
+      "timeout_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "mean_steps_success": {
+       "mean": 67.58333333333333,
+       "std": 0.0,
+       "n": 1
+      },
+      "lava_detected_at_reset_pct": {
+       "mean": 36.4,
+       "std": 33.41855771872868,
+       "n": 5
+      },
+      "pooled_mean_steps_success": 67.58333333333333,
+      "native_max_steps": 324
+     }
+    },
+    "MiniGrid-LavaGapS5-v0|full_acs2_ego_no_prior": {
+     "per_seed": {
+      "5": {
+       "success_pct": 48.0,
+       "lava_death_pct": 52.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": 5,
+       "lava_detected_at_reset_pct": 0.0
+      },
+      "6": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 70.0
+      },
+      "7": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 70.0
+      },
+      "8": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 70.0
+      },
+      "9": {
+       "success_pct": 48.0,
+       "lava_death_pct": 52.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": 5,
+       "lava_detected_at_reset_pct": 0.0
+      }
+     },
+     "aggregate": {
+      "success_pct": {
+       "mean": 19.2,
+       "std": 26.290682760247975,
+       "n": 5
+      },
+      "lava_death_pct": {
+       "mean": 80.8,
+       "std": 26.290682760247975,
+       "n": 5
+      },
+      "timeout_pct": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "mean_steps_success": {
+       "mean": 5,
+       "std": 0.0,
+       "n": 2
+      },
+      "lava_detected_at_reset_pct": {
+       "mean": 42.0,
+       "std": 38.34057902536163,
+       "n": 5
+      },
+      "pooled_mean_steps_success": 5,
+      "native_max_steps": 100
+     }
+    },
+    "MiniGrid-LavaGapS5-v0|full_acs2_ego": {
+     "per_seed": {
+      "5": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 0.0
+      },
+      "6": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 70.0
+      },
+      "7": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 70.0
+      },
+      "8": {
+       "success_pct": 0.0,
+       "lava_death_pct": 100.0,
+       "timeout_pct": 0.0,
+       "mean_steps_success": null,
+       "lava_detected_at_reset_pct": 70.0
+      },
+      "9": {
+       "success_pct": 70.0,
+       "lava_death_pct": 0.0,
+       "timeout_pct": 30.0,
+       "mean_steps_success": 5.314285714285714,
+       "lava_detected_at_reset_pct": 0.0
+      }
+     },
+     "aggregate": {
+      "success_pct": {
+       "mean": 14.0,
+       "std": 31.304951684997057,
+       "n": 5
+      },
+      "lava_death_pct": {
+       "mean": 80.0,
+       "std": 44.721359549995796,
+       "n": 5
+      },
+      "timeout_pct": {
+       "mean": 6.0,
+       "std": 13.416407864998739,
+       "n": 5
+      },
+      "mean_steps_success": {
+       "mean": 5.314285714285714,
+       "std": 0.0,
+       "n": 1
+      },
+      "lava_detected_at_reset_pct": {
+       "mean": 42.0,
+       "std": 38.34057902536163,
+       "n": 5
+      },
+      "pooled_mean_steps_success": 5.314285714285714,
+      "native_max_steps": 100
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,33 @@
+[project]
+name = "os-jepa"
+version = "1.0.0"
+description = "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA."
+readme = "README.md"
+license = "CC-BY-NC-4.0"
+requires-python = ">=3.11"
+authors = [{ name = "Olivier Sagit", email = "olivier.sagit@gmail.com" }]
+dependencies = [
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "numpy>=1.26",
+    "pillow>=10",
+    "matplotlib>=3.8",
+    "imageio>=2.34",
+    "gymnasium>=1.0",
+    "minigrid>=2.3",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".venv", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["osjepa"]

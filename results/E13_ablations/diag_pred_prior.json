@@ -1,0 +1,14 @@
+{
+ "MiniGrid-DoorKey-8x8-v0": {
+  "wall": 1324,
+  "empty": 480
+ },
+ "MiniGrid-SimpleCrossingS9N1-v0": {
+  "wall": 1360,
+  "empty": 105
+ },
+ "MiniGrid-FourRooms-v0": {
+  "wall": 836,
+  "empty": 51
+ }
+}

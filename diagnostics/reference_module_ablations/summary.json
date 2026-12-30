@@ -1,0 +1,1517 @@
+{
+ "meta": {
+  "command": "python diagnostics/reference_module_ablations/run_diagnostic.py --checkpoint-root artifacts/logs",
+  "environments": [
+   "MiniGrid-Empty-5x5-v0",
+   "MiniGrid-Empty-8x8-v0",
+   "MiniGrid-Empty-16x16-v0",
+   "MiniGrid-DoorKey-5x5-v0",
+   "MiniGrid-DoorKey-6x6-v0",
+   "MiniGrid-DoorKey-8x8-v0",
+   "MiniGrid-Unlock-v0",
+   "MiniGrid-SimpleCrossingS9N1-v0",
+   "MiniGrid-FourRooms-v0"
+  ],
+  "variants": [
+   "full_acs2_ego_no_prior",
+   "s1_only_ego",
+   "full_no_interact_ego_no_prior",
+   "random"
+  ],
+  "reference": "full_acs2_ego_no_prior",
+  "training_seeds": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "test_seeds": [
+   300,
+   349
+  ],
+  "checkpoint_root": "artifacts/logs",
+  "rgb_highlight": false,
+  "std": "sample standard deviation across training seeds (ddof=1)",
+  "torch": "2.15.0",
+  "python": "3.13.2",
+  "gymnasium": "1.4.0",
+  "minigrid": "3.3.0",
+  "platform": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "device": "cpu",
+  "git_commit": "e2464d59b7ece3f56fa968d1f218cf4584f62f6a61a089381c568c92cd4ee779",
+  "wall_time_s": 467.72474662499917
+ },
+ "results": {
+  "symbolic": {
+   "checkpoint_sha256": {
+    "5": "ab86f7c325f45765622ca5dc7cad113e41520c4be9aaf4ede1a8e2ccfc2fd2ce",
+    "6": "0b9a500a3506cde46596425b139f50011b4cb02b08feef63579eaab1d8bdf475",
+    "7": "e9793cd6d5be5b871d62e35f7356be4398e1e62905092b875cf28810157f42c3",
+    "8": "c599e0cf464f68aa5f6c5a57a1eb5484af7ef52e5315f13edcdfc2765f3c0c87",
+    "9": "3019a8724fbc4f5bfab3b8a9285de38f7efb27691e9cf49d341d495260c60923"
+   },
+   "reference_reproduction": {
+    "episodes": 2250,
+    "exact_match": 2250
+   },
+   "variants": {
+    "MiniGrid-Empty-5x5-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 5,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-Empty-5x5-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 6,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-Empty-5x5-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 5,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-Empty-5x5-v0|random": {
+     "success_pct": {
+      "mean": 44.0,
+      "std": 5.830951894845301,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 58.001465684074375,
+      "std": 2.9626486473349716,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      36.0,
+      46.0,
+      44.0,
+      42.0,
+      52.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-Empty-8x8-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 11,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 256
+    },
+    "MiniGrid-Empty-8x8-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 13,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 256
+    },
+    "MiniGrid-Empty-8x8-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 11,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 256
+    },
+    "MiniGrid-Empty-8x8-v0|random": {
+     "success_pct": {
+      "mean": 20.4,
+      "std": 6.06630035524124,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 156.43776223776223,
+      "std": 18.563070098167742,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      22.0,
+      14.0,
+      14.0,
+      26.0,
+      26.0
+     ],
+     "native_max_steps": 256
+    },
+    "MiniGrid-Empty-16x16-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 27,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 1024
+    },
+    "MiniGrid-Empty-16x16-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 31,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 1024
+    },
+    "MiniGrid-Empty-16x16-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 27,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 1024
+    },
+    "MiniGrid-Empty-16x16-v0|random": {
+     "success_pct": {
+      "mean": 14.0,
+      "std": 5.0990195135927845,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 672.4431746031746,
+      "std": 47.307224048932774,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      18.0,
+      20.0,
+      10.0,
+      8.0,
+      14.0
+     ],
+     "native_max_steps": 1024
+    },
+    "MiniGrid-DoorKey-5x5-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 14.92,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 250
+    },
+    "MiniGrid-DoorKey-5x5-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 250
+    },
+    "MiniGrid-DoorKey-5x5-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 250
+    },
+    "MiniGrid-DoorKey-5x5-v0|random": {
+     "success_pct": {
+      "mean": 5.2,
+      "std": 4.147288270665544,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 136.5,
+      "std": 29.55597326354785,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      4.0,
+      6.0,
+      2.0,
+      12.0,
+      2.0
+     ],
+     "native_max_steps": 250
+    },
+    "MiniGrid-DoorKey-6x6-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 17.68,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 360
+    },
+    "MiniGrid-DoorKey-6x6-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 360
+    },
+    "MiniGrid-DoorKey-6x6-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 360
+    },
+    "MiniGrid-DoorKey-6x6-v0|random": {
+     "success_pct": {
+      "mean": 4.0,
+      "std": 3.7416573867739413,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 221.575,
+      "std": 37.933131956114565,
+      "n": 4
+     },
+     "success_pct_per_seed": [
+      4.0,
+      10.0,
+      2.0,
+      0.0,
+      4.0
+     ],
+     "native_max_steps": 360
+    },
+    "MiniGrid-DoorKey-8x8-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 23.96,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 640
+    },
+    "MiniGrid-DoorKey-8x8-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 640
+    },
+    "MiniGrid-DoorKey-8x8-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 640
+    },
+    "MiniGrid-DoorKey-8x8-v0|random": {
+     "success_pct": {
+      "mean": 1.2,
+      "std": 1.7888543819998317,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 269,
+      "std": 227.6883835420683,
+      "n": 2
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      4.0,
+      2.0,
+      0.0
+     ],
+     "native_max_steps": 640
+    },
+    "MiniGrid-Unlock-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 14.12,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 288
+    },
+    "MiniGrid-Unlock-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 288
+    },
+    "MiniGrid-Unlock-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 288
+    },
+    "MiniGrid-Unlock-v0|random": {
+     "success_pct": {
+      "mean": 6.0,
+      "std": 3.7416573867739413,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 146.62,
+      "std": 69.21330796891593,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      2.0,
+      10.0,
+      4.0,
+      4.0,
+      10.0
+     ],
+     "native_max_steps": 288
+    },
+    "MiniGrid-SimpleCrossingS9N1-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 40.8,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 324
+    },
+    "MiniGrid-SimpleCrossingS9N1-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 6.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 15,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0
+     ],
+     "native_max_steps": 324
+    },
+    "MiniGrid-SimpleCrossingS9N1-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 40.8,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 324
+    },
+    "MiniGrid-SimpleCrossingS9N1-v0|random": {
+     "success_pct": {
+      "mean": 5.6,
+      "std": 2.1908902300206643,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 241.06666666666666,
+      "std": 15.091204207896883,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      6.0,
+      6.0,
+      2.0,
+      8.0,
+      6.0
+     ],
+     "native_max_steps": 324
+    },
+    "MiniGrid-FourRooms-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 64.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 21.5625,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      64.0,
+      64.0,
+      64.0,
+      64.0,
+      64.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-FourRooms-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 36.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 9.277777777777779,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      36.0,
+      36.0,
+      36.0,
+      36.0,
+      36.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-FourRooms-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 64.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 21.5625,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      64.0,
+      64.0,
+      64.0,
+      64.0,
+      64.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-FourRooms-v0|random": {
+     "success_pct": {
+      "mean": 4.0,
+      "std": 2.449489742783178,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 37.208333333333336,
+      "std": 18.100222527791075,
+      "n": 4
+     },
+     "success_pct_per_seed": [
+      4.0,
+      4.0,
+      0.0,
+      6.0,
+      6.0
+     ],
+     "native_max_steps": 100
+    }
+   }
+  },
+  "rgb": {
+   "checkpoint_sha256": {
+    "6": "e701e1d86bd8236a8b9f76f31f8e3c71d81aa1d41a3460c572c8d3a894915f96",
+    "8": "68df99afaad654a36e7966c7484bef9889ac2078cadca36eafea2e00003e5f9b",
+    "7": "73e6ab196d56227fa79494d97eaf8172880bea48b44cf80cf1a204035c02c2a9",
+    "5": "76ea8a1ad2ada2ba591b9758f1c7e2610c73b497dbcd3ad112cf89923d420c85",
+    "9": "0c68e758e5e9d88be84addba3cc24893b354b5bc530f7bbcab2f4daa270c893f"
+   },
+   "reference_reproduction": {
+    "episodes": 2250,
+    "exact_match": 2250
+   },
+   "variants": {
+    "MiniGrid-Empty-5x5-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 5,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-Empty-5x5-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 6.4,
+      "std": 0.5477225575051661,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-Empty-5x5-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 5,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-Empty-5x5-v0|random": {
+     "success_pct": {
+      "mean": 44.0,
+      "std": 5.830951894845301,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 58.001465684074375,
+      "std": 2.9626486473349716,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      36.0,
+      46.0,
+      44.0,
+      42.0,
+      52.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-Empty-8x8-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 11,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 256
+    },
+    "MiniGrid-Empty-8x8-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 13.8,
+      "std": 1.0954451150103321,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 256
+    },
+    "MiniGrid-Empty-8x8-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 11,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 256
+    },
+    "MiniGrid-Empty-8x8-v0|random": {
+     "success_pct": {
+      "mean": 20.4,
+      "std": 6.06630035524124,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 156.43776223776223,
+      "std": 18.563070098167742,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      22.0,
+      14.0,
+      14.0,
+      26.0,
+      26.0
+     ],
+     "native_max_steps": 256
+    },
+    "MiniGrid-Empty-16x16-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 27,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 1024
+    },
+    "MiniGrid-Empty-16x16-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 35,
+      "std": 5.477225575051661,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 1024
+    },
+    "MiniGrid-Empty-16x16-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 27,
+      "std": 0.0,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 1024
+    },
+    "MiniGrid-Empty-16x16-v0|random": {
+     "success_pct": {
+      "mean": 14.0,
+      "std": 5.0990195135927845,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 672.4431746031746,
+      "std": 47.307224048932774,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      18.0,
+      20.0,
+      10.0,
+      8.0,
+      14.0
+     ],
+     "native_max_steps": 1024
+    },
+    "MiniGrid-DoorKey-5x5-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 14.388,
+      "std": 0.9749461523591954,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 250
+    },
+    "MiniGrid-DoorKey-5x5-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 250
+    },
+    "MiniGrid-DoorKey-5x5-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 250
+    },
+    "MiniGrid-DoorKey-5x5-v0|random": {
+     "success_pct": {
+      "mean": 5.2,
+      "std": 4.147288270665544,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 136.5,
+      "std": 29.55597326354785,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      4.0,
+      6.0,
+      2.0,
+      12.0,
+      2.0
+     ],
+     "native_max_steps": 250
+    },
+    "MiniGrid-DoorKey-6x6-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 17.396,
+      "std": 0.41626914370392515,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 360
+    },
+    "MiniGrid-DoorKey-6x6-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 360
+    },
+    "MiniGrid-DoorKey-6x6-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 360
+    },
+    "MiniGrid-DoorKey-6x6-v0|random": {
+     "success_pct": {
+      "mean": 4.0,
+      "std": 3.7416573867739413,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 221.575,
+      "std": 37.933131956114565,
+      "n": 4
+     },
+     "success_pct_per_seed": [
+      4.0,
+      10.0,
+      2.0,
+      0.0,
+      4.0
+     ],
+     "native_max_steps": 360
+    },
+    "MiniGrid-DoorKey-8x8-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 23.804,
+      "std": 0.5148592040548569,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 640
+    },
+    "MiniGrid-DoorKey-8x8-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 640
+    },
+    "MiniGrid-DoorKey-8x8-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 640
+    },
+    "MiniGrid-DoorKey-8x8-v0|random": {
+     "success_pct": {
+      "mean": 1.2,
+      "std": 1.7888543819998317,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 269,
+      "std": 227.6883835420683,
+      "n": 2
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      4.0,
+      2.0,
+      0.0
+     ],
+     "native_max_steps": 640
+    },
+    "MiniGrid-Unlock-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 14.148,
+      "std": 0.07429670248402684,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 288
+    },
+    "MiniGrid-Unlock-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 288
+    },
+    "MiniGrid-Unlock-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": null,
+      "std": null,
+      "n": 0
+     },
+     "success_pct_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "native_max_steps": 288
+    },
+    "MiniGrid-Unlock-v0|random": {
+     "success_pct": {
+      "mean": 6.0,
+      "std": 3.7416573867739413,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 146.62,
+      "std": 69.21330796891593,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      2.0,
+      10.0,
+      4.0,
+      4.0,
+      10.0
+     ],
+     "native_max_steps": 288
+    },
+    "MiniGrid-SimpleCrossingS9N1-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 43.224,
+      "std": 1.4569420029637439,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 324
+    },
+    "MiniGrid-SimpleCrossingS9N1-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 4.4,
+      "std": 2.1908902300206643,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 16.6,
+      "std": 2.1908902300206643,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      2.0,
+      6.0,
+      6.0,
+      6.0,
+      2.0
+     ],
+     "native_max_steps": 324
+    },
+    "MiniGrid-SimpleCrossingS9N1-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 43.224,
+      "std": 1.4569420029637439,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "native_max_steps": 324
+    },
+    "MiniGrid-SimpleCrossingS9N1-v0|random": {
+     "success_pct": {
+      "mean": 5.6,
+      "std": 2.1908902300206643,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 241.06666666666666,
+      "std": 15.091204207896883,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      6.0,
+      6.0,
+      2.0,
+      8.0,
+      6.0
+     ],
+     "native_max_steps": 324
+    },
+    "MiniGrid-FourRooms-v0|full_acs2_ego_no_prior": {
+     "success_pct": {
+      "mean": 66.8,
+      "std": 1.0954451150103321,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 25.202139037433156,
+      "std": 1.0236846729842555,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      68.0,
+      68.0,
+      66.0,
+      66.0,
+      66.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-FourRooms-v0|s1_only_ego": {
+     "success_pct": {
+      "mean": 34.8,
+      "std": 1.0954451150103321,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 9.416993464052288,
+      "std": 0.4047052806906406,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      34.0,
+      36.0,
+      34.0,
+      36.0,
+      34.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-FourRooms-v0|full_no_interact_ego_no_prior": {
+     "success_pct": {
+      "mean": 66.8,
+      "std": 1.0954451150103321,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 25.202139037433156,
+      "std": 1.0236846729842555,
+      "n": 5
+     },
+     "success_pct_per_seed": [
+      68.0,
+      68.0,
+      66.0,
+      66.0,
+      66.0
+     ],
+     "native_max_steps": 100
+    },
+    "MiniGrid-FourRooms-v0|random": {
+     "success_pct": {
+      "mean": 4.0,
+      "std": 2.449489742783178,
+      "n": 5
+     },
+     "mean_steps_success": {
+      "mean": 37.208333333333336,
+      "std": 18.100222527791075,
+      "n": 4
+     },
+     "success_pct_per_seed": [
+      4.0,
+      4.0,
+      0.0,
+      6.0,
+      6.0
+     ],
+     "native_max_steps": 100
+    }
+   }
+  }
+ }
+}

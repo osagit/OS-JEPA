@@ -1,0 +1,704 @@
+{
+ "meta": {
+  "command": "/tmp/test_osjepa_venv/bin/python -B diagnostics/fourrooms_step_limit/run_diagnostic.py --obs symbolic,rgb",
+  "environment": "MiniGrid-FourRooms-v0",
+  "variant": "full_acs2_ego_no_prior",
+  "training_seeds": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "test_seeds": [
+   300,
+   301,
+   302,
+   303,
+   304,
+   305,
+   306,
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   314,
+   315,
+   316,
+   317,
+   318,
+   319,
+   320,
+   321,
+   322,
+   323,
+   324,
+   325,
+   326,
+   327,
+   328,
+   329,
+   330,
+   331,
+   332,
+   333,
+   334,
+   335,
+   336,
+   337,
+   338,
+   339,
+   340,
+   341,
+   342,
+   343,
+   344,
+   345,
+   346,
+   347,
+   348,
+   349
+  ],
+  "limits": [
+   100,
+   200,
+   400
+  ],
+  "checkpoint_root": "/workspace/osjepa_lab_sha256/artifacts/logs",
+  "rgb_highlight": false,
+  "std": "sample standard deviation across training seeds (ddof=1)",
+  "device": "cpu",
+  "threads_per_worker": 2,
+  "workers": 4,
+  "torch": "2.16.0+cpu",
+  "python": "3.13.5",
+  "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+  "git_commit": "e2464d59b7ece3f56fa968d1f218cf4584f62f6a61a089381c568c92cd4ee779",
+  "failure_window": 50,
+  "gymnasium": "1.4.0",
+  "minigrid": "3.3.0",
+  "wall_time_s": 96.95216693700058
+ },
+ "results": {
+  "symbolic": {
+   "reproduction_100": {
+    "episodes": 250,
+    "exact_match_success_and_steps": 250,
+    "mismatches": [],
+    "per_seed": {
+     "5": {
+      "rerun_success_pct": 64.0,
+      "paper_success_pct": 64.0
+     },
+     "6": {
+      "rerun_success_pct": 64.0,
+      "paper_success_pct": 64.0
+     },
+     "7": {
+      "rerun_success_pct": 64.0,
+      "paper_success_pct": 64.0
+     },
+     "8": {
+      "rerun_success_pct": 64.0,
+      "paper_success_pct": 64.0
+     },
+     "9": {
+      "rerun_success_pct": 64.0,
+      "paper_success_pct": 64.0
+     }
+    }
+   },
+   "limits": {
+    "100": {
+     "success_mean_pct": 64.0,
+     "success_std_pct": 0.0,
+     "n_success": 160,
+     "n_failure": 90,
+     "n": 250,
+     "mean_steps_success_pooled": 21.5625,
+     "mean_steps_success_across_seeds": 21.5625,
+     "std_steps_success_across_seeds": 0.0,
+     "mean_steps_failure_pooled": 100.0,
+     "failure_steps_counts": {
+      "100": 90
+     },
+     "failures": {
+      "behavior_last_50": {
+       "still_discovering": 90
+      },
+      "periodic_tail_periods": {},
+      "mean_unique_positions": 29.88888888888889,
+      "mean_coverage": 0.11495726495726497,
+      "mean_last_50_new_positions": 14.166666666666666,
+      "mean_last_50_unique_positions": 19.0,
+      "mean_steps_since_last_new_position": 1.1666666666666667,
+      "mean_oracle_initial_steps": 22.77777777777778,
+      "mean_oracle_final_steps": 15.0,
+      "mean_forward_moves": 45.666666666666664,
+      "mean_forward_blocked": 10.61111111111111,
+      "n_ever_adjacent_to_goal": 0,
+      "modes": {
+       "S1": 9000
+      },
+      "last_50_modes": {
+       "S1": 4500
+      }
+     },
+     "n_distinct_trajectories_across_training_seeds": 50,
+     "per_seed": {
+      "5": {
+       "n_success": 32,
+       "n": 50,
+       "success_pct": 64.0,
+       "mean_steps_success": 21.5625,
+       "mean_steps_failure": 100.0
+      },
+      "6": {
+       "n_success": 32,
+       "n": 50,
+       "success_pct": 64.0,
+       "mean_steps_success": 21.5625,
+       "mean_steps_failure": 100.0
+      },
+      "7": {
+       "n_success": 32,
+       "n": 50,
+       "success_pct": 64.0,
+       "mean_steps_success": 21.5625,
+       "mean_steps_failure": 100.0
+      },
+      "8": {
+       "n_success": 32,
+       "n": 50,
+       "success_pct": 64.0,
+       "mean_steps_success": 21.5625,
+       "mean_steps_failure": 100.0
+      },
+      "9": {
+       "n_success": 32,
+       "n": 50,
+       "success_pct": 64.0,
+       "mean_steps_success": 21.5625,
+       "mean_steps_failure": 100.0
+      }
+     },
+     "max_steps_success": 69,
+     "min_new_positions_last_50_failure": 10,
+     "mean_oracle_initial_steps": 16.7,
+     "mean_steps_all_episodes": 49.8,
+     "recovered_mean_oracle_initial_steps": null
+    },
+    "200": {
+     "success_mean_pct": 100.0,
+     "success_std_pct": 0.0,
+     "n_success": 250,
+     "n_failure": 0,
+     "n": 250,
+     "mean_steps_success_pooled": 63.42,
+     "mean_steps_success_across_seeds": 63.42,
+     "std_steps_success_across_seeds": 0.0,
+     "mean_steps_failure_pooled": null,
+     "failure_steps_counts": {},
+     "failures": {
+      "behavior_last_50": {},
+      "periodic_tail_periods": {},
+      "mean_unique_positions": null,
+      "mean_coverage": null,
+      "mean_last_50_new_positions": null,
+      "mean_last_50_unique_positions": null,
+      "mean_steps_since_last_new_position": null,
+      "mean_oracle_initial_steps": null,
+      "mean_oracle_final_steps": null,
+      "mean_forward_moves": null,
+      "mean_forward_blocked": null,
+      "n_ever_adjacent_to_goal": 0,
+      "modes": {},
+      "last_50_modes": {}
+     },
+     "n_distinct_trajectories_across_training_seeds": 50,
+     "per_seed": {
+      "5": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      },
+      "6": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      },
+      "7": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      },
+      "8": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      },
+      "9": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      }
+     },
+     "max_steps_success": 191,
+     "min_new_positions_last_50_failure": null,
+     "mean_oracle_initial_steps": 16.7,
+     "mean_steps_all_episodes": 63.42,
+     "recovered_mean_oracle_initial_steps": 22.77777777777778
+    },
+    "400": {
+     "success_mean_pct": 100.0,
+     "success_std_pct": 0.0,
+     "n_success": 250,
+     "n_failure": 0,
+     "n": 250,
+     "mean_steps_success_pooled": 63.42,
+     "mean_steps_success_across_seeds": 63.42,
+     "std_steps_success_across_seeds": 0.0,
+     "mean_steps_failure_pooled": null,
+     "failure_steps_counts": {},
+     "failures": {
+      "behavior_last_50": {},
+      "periodic_tail_periods": {},
+      "mean_unique_positions": null,
+      "mean_coverage": null,
+      "mean_last_50_new_positions": null,
+      "mean_last_50_unique_positions": null,
+      "mean_steps_since_last_new_position": null,
+      "mean_oracle_initial_steps": null,
+      "mean_oracle_final_steps": null,
+      "mean_forward_moves": null,
+      "mean_forward_blocked": null,
+      "n_ever_adjacent_to_goal": 0,
+      "modes": {},
+      "last_50_modes": {}
+     },
+     "n_distinct_trajectories_across_training_seeds": 50,
+     "per_seed": {
+      "5": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      },
+      "6": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      },
+      "7": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      },
+      "8": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      },
+      "9": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 63.42,
+       "mean_steps_failure": null
+      }
+     },
+     "max_steps_success": 191,
+     "min_new_positions_last_50_failure": null,
+     "mean_oracle_initial_steps": 16.7,
+     "mean_steps_all_episodes": 63.42,
+     "recovered_mean_oracle_initial_steps": 22.77777777777778
+    }
+   },
+   "recovery": {
+    "200": {
+     "failures_at_100": 90,
+     "recovered": 90,
+     "recovered_fraction": 1.0,
+     "mean_steps_recovered": 137.83333333333334,
+     "successes_at_100_lost": 0,
+     "prefix_consistent": 250,
+     "paired_episodes": 250
+    },
+    "400": {
+     "failures_at_100": 90,
+     "recovered": 90,
+     "recovered_fraction": 1.0,
+     "mean_steps_recovered": 137.83333333333334,
+     "successes_at_100_lost": 0,
+     "prefix_consistent": 250,
+     "paired_episodes": 250
+    }
+   },
+   "distinct_failed_test_layouts": {
+    "100": [
+     300,
+     302,
+     305,
+     307,
+     309,
+     310,
+     311,
+     317,
+     319,
+     320,
+     321,
+     323,
+     327,
+     331,
+     332,
+     336,
+     341,
+     343
+    ],
+    "200": [],
+    "400": []
+   },
+   "checkpoint_sha256": {
+    "5": "ab86f7c325f45765622ca5dc7cad113e41520c4be9aaf4ede1a8e2ccfc2fd2ce",
+    "6": "0b9a500a3506cde46596425b139f50011b4cb02b08feef63579eaab1d8bdf475",
+    "7": "e9793cd6d5be5b871d62e35f7356be4398e1e62905092b875cf28810157f42c3",
+    "8": "c599e0cf464f68aa5f6c5a57a1eb5484af7ef52e5315f13edcdfc2765f3c0c87",
+    "9": "3019a8724fbc4f5bfab3b8a9285de38f7efb27691e9cf49d341d495260c60923"
+   }
+  },
+  "rgb": {
+   "reproduction_100": {
+    "episodes": 250,
+    "exact_match_success_and_steps": 250,
+    "mismatches": [],
+    "per_seed": {
+     "5": {
+      "rerun_success_pct": 68.0,
+      "paper_success_pct": 68.0
+     },
+     "6": {
+      "rerun_success_pct": 68.0,
+      "paper_success_pct": 68.0
+     },
+     "7": {
+      "rerun_success_pct": 66.0,
+      "paper_success_pct": 66.0
+     },
+     "8": {
+      "rerun_success_pct": 66.0,
+      "paper_success_pct": 66.0
+     },
+     "9": {
+      "rerun_success_pct": 66.0,
+      "paper_success_pct": 66.0
+     }
+    }
+   },
+   "limits": {
+    "100": {
+     "success_mean_pct": 66.8,
+     "success_std_pct": 1.0954451150103321,
+     "n_success": 167,
+     "n_failure": 83,
+     "n": 250,
+     "mean_steps_success_pooled": 25.21556886227545,
+     "mean_steps_success_across_seeds": 25.202139037433152,
+     "std_steps_success_across_seeds": 1.0236846729842553,
+     "mean_steps_failure_pooled": 100.0,
+     "failure_steps_counts": {
+      "100": 83
+     },
+     "failures": {
+      "behavior_last_50": {
+       "still_discovering": 83
+      },
+      "periodic_tail_periods": {},
+      "mean_unique_positions": 28.80722891566265,
+      "mean_coverage": 0.11079703429101019,
+      "mean_last_50_new_positions": 12.879518072289157,
+      "mean_last_50_unique_positions": 17.49397590361446,
+      "mean_steps_since_last_new_position": 2.0,
+      "mean_oracle_initial_steps": 22.951807228915662,
+      "mean_oracle_final_steps": 18.698795180722893,
+      "mean_forward_moves": 44.59036144578313,
+      "mean_forward_blocked": 11.120481927710843,
+      "n_ever_adjacent_to_goal": 3,
+      "modes": {
+       "S1": 8300
+      },
+      "last_50_modes": {
+       "S1": 4150
+      }
+     },
+     "n_distinct_trajectories_across_training_seeds": 78,
+     "per_seed": {
+      "5": {
+       "n_success": 34,
+       "n": 50,
+       "success_pct": 68.0,
+       "mean_steps_success": 26.323529411764707,
+       "mean_steps_failure": 100.0
+      },
+      "6": {
+       "n_success": 34,
+       "n": 50,
+       "success_pct": 68.0,
+       "mean_steps_success": 26.323529411764707,
+       "mean_steps_failure": 100.0
+      },
+      "7": {
+       "n_success": 33,
+       "n": 50,
+       "success_pct": 66.0,
+       "mean_steps_success": 24.454545454545453,
+       "mean_steps_failure": 100.0
+      },
+      "8": {
+       "n_success": 33,
+       "n": 50,
+       "success_pct": 66.0,
+       "mean_steps_success": 24.454545454545453,
+       "mean_steps_failure": 100.0
+      },
+      "9": {
+       "n_success": 33,
+       "n": 50,
+       "success_pct": 66.0,
+       "mean_steps_success": 24.454545454545453,
+       "mean_steps_failure": 100.0
+      }
+     },
+     "max_steps_success": 98,
+     "min_new_positions_last_50_failure": 6,
+     "mean_oracle_initial_steps": 16.7,
+     "mean_steps_all_episodes": 50.044,
+     "recovered_mean_oracle_initial_steps": null
+    },
+    "200": {
+     "success_mean_pct": 96.8,
+     "success_std_pct": 1.0954451150103321,
+     "n_success": 242,
+     "n_failure": 8,
+     "n": 250,
+     "mean_steps_success_pooled": 62.55785123966942,
+     "mean_steps_success_across_seeds": 62.551275510204086,
+     "std_steps_success_across_seeds": 0.7263378643106331,
+     "mean_steps_failure_pooled": 200.0,
+     "failure_steps_counts": {
+      "200": 8
+     },
+     "failures": {
+      "behavior_last_50": {
+       "still_discovering": 8
+      },
+      "periodic_tail_periods": {},
+      "mean_unique_positions": 47.875,
+      "mean_coverage": 0.1841346153846154,
+      "mean_last_50_new_positions": 12.125,
+      "mean_last_50_unique_positions": 18.5,
+      "mean_steps_since_last_new_position": 3.125,
+      "mean_oracle_initial_steps": 23.375,
+      "mean_oracle_final_steps": 22.125,
+      "mean_forward_moves": 90.25,
+      "mean_forward_blocked": 16.75,
+      "n_ever_adjacent_to_goal": 0,
+      "modes": {
+       "S1": 1600
+      },
+      "last_50_modes": {
+       "S1": 400
+      }
+     },
+     "n_distinct_trajectories_across_training_seeds": 78,
+     "per_seed": {
+      "5": {
+       "n_success": 49,
+       "n": 50,
+       "success_pct": 98.0,
+       "mean_steps_success": 63.3469387755102,
+       "mean_steps_failure": 200.0
+      },
+      "6": {
+       "n_success": 49,
+       "n": 50,
+       "success_pct": 98.0,
+       "mean_steps_success": 63.3469387755102,
+       "mean_steps_failure": 200.0
+      },
+      "7": {
+       "n_success": 48,
+       "n": 50,
+       "success_pct": 96.0,
+       "mean_steps_success": 62.020833333333336,
+       "mean_steps_failure": 200.0
+      },
+      "8": {
+       "n_success": 48,
+       "n": 50,
+       "success_pct": 96.0,
+       "mean_steps_success": 62.020833333333336,
+       "mean_steps_failure": 200.0
+      },
+      "9": {
+       "n_success": 48,
+       "n": 50,
+       "success_pct": 96.0,
+       "mean_steps_success": 62.020833333333336,
+       "mean_steps_failure": 200.0
+      }
+     },
+     "max_steps_success": 198,
+     "min_new_positions_last_50_failure": 11,
+     "mean_oracle_initial_steps": 16.7,
+     "mean_steps_all_episodes": 66.956,
+     "recovered_mean_oracle_initial_steps": 22.906666666666666
+    },
+    "400": {
+     "success_mean_pct": 100.0,
+     "success_std_pct": 0.0,
+     "n_success": 250,
+     "n_failure": 0,
+     "n": 250,
+     "mean_steps_success_pooled": 68.104,
+     "mean_steps_success_across_seeds": 68.104,
+     "std_steps_success_across_seeds": 0.7339482270569244,
+     "mean_steps_failure_pooled": null,
+     "failure_steps_counts": {},
+     "failures": {
+      "behavior_last_50": {},
+      "periodic_tail_periods": {},
+      "mean_unique_positions": null,
+      "mean_coverage": null,
+      "mean_last_50_new_positions": null,
+      "mean_last_50_unique_positions": null,
+      "mean_steps_since_last_new_position": null,
+      "mean_oracle_initial_steps": null,
+      "mean_oracle_final_steps": null,
+      "mean_forward_moves": null,
+      "mean_forward_blocked": null,
+      "n_ever_adjacent_to_goal": 0,
+      "modes": {},
+      "last_50_modes": {}
+     },
+     "n_distinct_trajectories_across_training_seeds": 78,
+     "per_seed": {
+      "5": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 67.3,
+       "mean_steps_failure": null
+      },
+      "6": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 67.3,
+       "mean_steps_failure": null
+      },
+      "7": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 68.64,
+       "mean_steps_failure": null
+      },
+      "8": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 68.64,
+       "mean_steps_failure": null
+      },
+      "9": {
+       "n_success": 50,
+       "n": 50,
+       "success_pct": 100.0,
+       "mean_steps_success": 68.64,
+       "mean_steps_failure": null
+      }
+     },
+     "max_steps_success": 261,
+     "min_new_positions_last_50_failure": null,
+     "mean_oracle_initial_steps": 16.7,
+     "mean_steps_all_episodes": 68.104,
+     "recovered_mean_oracle_initial_steps": 22.951807228915662
+    }
+   },
+   "recovery": {
+    "200": {
+     "failures_at_100": 83,
+     "recovered": 75,
+     "recovered_fraction": 0.9036144578313253,
+     "mean_steps_recovered": 145.70666666666668,
+     "successes_at_100_lost": 0,
+     "prefix_consistent": 250,
+     "paired_episodes": 250
+    },
+    "400": {
+     "failures_at_100": 83,
+     "recovered": 83,
+     "recovered_fraction": 1.0,
+     "mean_steps_recovered": 154.3975903614458,
+     "successes_at_100_lost": 0,
+     "prefix_consistent": 250,
+     "paired_episodes": 250
+    }
+   },
+   "distinct_failed_test_layouts": {
+    "100": [
+     300,
+     302,
+     305,
+     307,
+     309,
+     310,
+     311,
+     317,
+     319,
+     321,
+     323,
+     331,
+     332,
+     334,
+     336,
+     341,
+     343
+    ],
+    "200": [
+     309,
+     310,
+     319
+    ],
+    "400": []
+   },
+   "checkpoint_sha256": {
+    "6": "e701e1d86bd8236a8b9f76f31f8e3c71d81aa1d41a3460c572c8d3a894915f96",
+    "5": "76ea8a1ad2ada2ba591b9758f1c7e2610c73b497dbcd3ad112cf89923d420c85",
+    "8": "68df99afaad654a36e7966c7484bef9889ac2078cadca36eafea2e00003e5f9b",
+    "7": "73e6ab196d56227fa79494d97eaf8172880bea48b44cf80cf1a204035c02c2a9",
+    "9": "0c68e758e5e9d88be84addba3cc24893b354b5bc530f7bbcab2f4daa270c893f"
+   }
+  }
+ }
+}

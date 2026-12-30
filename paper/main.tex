@@ -1,0 +1,1060 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{microtype}
+
+\graphicspath{{figures/}}
+
+\title{Frozen Reflexes and Episodic Subgoals:\\
+Zero-Shot Hierarchical Control with a Compact JEPA}
+\author{Olivier Sagit\\
+\small Independent researcher\\
+\small\texttt{olivier.sagit@gmail.com}}
+\date{Preprint draft, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can compact latent prediction, learned motor reflexes and episodic planning be decoupled without
+sacrificing zero-shot transfer? We study this question with OS-JEPA, a modular agent trained in
+MiniGrid exclusively in empty rooms, with no demonstrations, no hand-coded navigation rules and no
+test-time weight updates, and find that its reference controller never needs the predictor at
+control time. A reward-free world model pairs a patch encoder with a gated local predictor
+(60{,}680 weights on RGB images). A simplified anticipatory classifier system (ACS2-ego) learns
+27 to 35 readable egocentric rules by trial and error in a small empty room, then freezes them.
+An episodic graph assigns adjacent subgoals to these frozen reflexes and triggers a generic
+interaction primitive without object labels. On five fresh seeds, evaluated with success criteria
+fixed in advance, the agent solves 100\% of test episodes on all eight non-FourRooms tasks and
+reaches 64.0\% (symbolic) and 66.8\% (RGB) on FourRooms, whereas a PPO baseline and a frozen
+LeJEPA (SIGReg) + PPO baseline trained on the same empty room remain at 0.0\% on all DoorKey and
+Unlock tasks. The only active neural module is the 7{,}760-weight RGB encoder. Ablations show that
+a one-step predictor prior degrades control, whereas a softly localised egocentric state removes
+classifier fragility. Accurate latent prediction and effective control are therefore distinct
+properties: on safe worlds without costly contact, frozen reflexes and episodic memory suffice,
+and prediction should matter in risky worlds or imagined rollouts. Full-grid observations,
+grid-specific engineering and non-matched baseline budgets define the scope of these results.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Joint-embedding predictive architectures (JEPA) learn representations by predicting future latents
+rather than reconstructing pixels \cite{lecun2022path,assran2023self,bardes2024revisiting}.
+Action-conditioned variants extend this principle to planning by forecasting the consequences of
+candidate actions \cite{sobal2025learning,zhou2025dinowm,assran2025vjepa}. Yet accurate latent
+prediction and reliable control are distinct goals: a dynamics model can outperform persistence by
+a wide margin while its residual errors still mislead a planner. We examine this boundary in a
+fully observed MiniGrid benchmark using a compact, modular architecture whose learned and
+hand-designed parts can be inspected and ablated independently.
+
+\paragraph{Compact latent prediction.}
+Our first component pairs a tile-wise patch encoder with a gated local predictor inspired by
+neural cellular automata, totalling 75{,}168 weights on symbolic grids and 60{,}680 on RGB images.
+The encoder is trained first via inverse dynamics; the predictor then learns five-step open-loop
+latent dynamics on top of the frozen encoder. Both models beat persistence on changing cells across
+all evaluated rooms. In a separate fixed-budget predictor comparison on a shared frozen symbolic
+encoder, the gated local predictor achieves substantially lower error than an untuned Transformer.
+We present this as exploratory fixed-budget evidence rather than a universal claim that local
+updates dominate attention.
+
+\paragraph{Automatically learned, readable reflexes.}
+Our second component is a frozen Learning Classifier System (LCS): a small population of
+condition, action and anticipated-effect rules with learned values. Our reference System~1 is a
+simplified ACS2 \cite{stolzmann2000introduction,butz2002algorithmic,butz2002anticipatory} trained
+by trial and error on adjacent subgoals in Empty-Random-$5{\times}5$, with no manually authored
+navigation rules. Its input encodes the subgoal relative to the agent's heading, yielding 27 to 35
+compact rules that remain frozen at evaluation time. We also evaluate continuous-input XCSR
+\cite{wilson2000get} as a representation comparison on the same discrete navigation actions.
+
+\paragraph{Zero-shot transfer through episodic subgoals.}
+Our third component is a System~2 episodic graph rebuilt from scratch in each episode. It tracks
+visited and blocked cells inferred directly from the latent grid and feeds adjacent subgoals to
+System~1. When a forward step is blocked by a salient cell, a generic interaction primitive tries
+the same actions without reading semantic object labels. We adopt the System~1/System~2
+terminology as an architectural metaphor \cite{kahneman2011thinking} rather than a biological
+claim. With all neural weights and classifier rules frozen, the controller transfers zero-shot
+from empty-room training to larger rooms, corridors, keys and locked doors. Five fresh training
+seeds confirm the selected configuration under success criteria fixed in advance. Note that the nine-world
+benchmark includes the Empty-$8{\times}8$ world-model training room alongside eight unseen tasks.
+
+\paragraph{Separating prediction from control.}
+Ablations reveal two decisive mechanisms. First, the reference controller relies on the encoder,
+System~1, System~2 and generic interaction, but \emph{never calls the predictor at control time}.
+Adding a one-step obstacle prior from the predictor lengthens paths and reduces FourRooms success.
+Second, replacing a hard allocentric pose with a softly localised egocentric state eliminates
+classifier fragility on RGB inputs under the same reward and subgoal recipe. The paper therefore
+contributes two distinct results, a modular zero-shot control result and a compact latent
+prediction result, together with clear evidence that predictor training neither improves the
+already frozen encoder nor drives the observed transfer.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{JEPA and compact world models.}
+I-JEPA \cite{assran2023self} and V-JEPA \cite{bardes2024revisiting} established joint-embedding
+prediction for images and video, while V-JEPA~2 \cite{assran2025vjepa} and DINO-WM
+\cite{zhou2025dinowm} apply action-conditioned latent dynamics to planning. PLDM
+\cite{sobal2025learning} studies compact models trained on reward-free offline data, close to our
+setting. Our world model follows a two-phase JEPA-style recipe: inverse dynamics trains the
+encoder, and a forward predictor then learns on its frozen latents. Consequently, the perception
+used by the controller comes from inverse-dynamics training rather than forward prediction.
+
+Local weight-shared updates connect our predictor to neural cellular automata
+\cite{mordvintsev2020growing}, with a gated residual parameterisation that biases static cells
+toward persistence. Section~\ref{sec:duel} evaluates this predictor family at a fixed low-data
+budget without separately isolating locality, gating and optimisation. VICReg
+\cite{bardes2022vicreg} regularises the symbolic encoder, whereas RGB training uses a local
+isometry objective; its robust log-cosh prediction loss shares motivation with bounded predictive
+regulation in ReJEPA \cite{lin2026rejepa}. Unlike test-time adaptation approaches such as AdaJEPA
+\cite{wang2026adajepa}, our reference weights remain strictly frozen during evaluation.
+
+\paragraph{Classifier systems and temporal abstraction.}
+Learning classifier systems originate with Holland \cite{holland1978cognitive}. ZCS and XCS
+\cite{wilson1994zcs,wilson1995classifier,butz2001algorithmic} learn condition--action rules,
+XCSR extends inputs to continuous domains \cite{wilson2000get}, and ACS2 adds anticipated
+effects \cite{stolzmann2000introduction,butz2002algorithmic,butz2002anticipatory}. Our reduced
+ACS2 uses exact conditions with no don't-care symbols and no genetic generalisation, building on
+earlier work in modular robotics \cite{sagit2004robotique} and the \texttt{symbion} library
+\cite{sagit2026symbion}.
+
+System~2 connects to topological memory \cite{savinov2018semi}, search over replay buffers
+\cite{eysenbach2019search} and temporal abstraction via options \cite{sutton1999between}. Unlike
+learned hierarchical planners \cite{hafner2022deep}, our subgoal selector is hand-designed, the
+graph is rebuilt per episode over positions read from the latent grid, and failed moves directly
+mark cells as blocked.
+
+\section{Reference architecture and learning}
+\label{sec:method}
+
+Figure~\ref{fig:arch} illustrates the separation between offline learning and zero-shot control.
+The world model trains on reward-free random walks in Empty-$8{\times}8$, while System~1 trains
+independently on adjacent subgoals in Empty-Random-$5{\times}5$. After calibration, every learned
+weight and rule is frozen. At control time, only the encoder executes as a neural network; latent
+perception, System~2, System~1 and the interaction primitive select actions. The forward predictor
+is evaluated independently as a dynamics model; Appendix~\ref{app:initial} documents the initial
+configuration that queried it as an obstacle prior.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_architecture.pdf}
+  \caption{Reference architecture: separate training and zero-shot control. The encoder and
+  predictor are learned in sequence on Empty-$8{\times}8$; ACS2-ego learns adjacent-subgoal
+  reflexes in Empty-Random-$5{\times}5$. During control, the encoder and rules are frozen and
+  the graph is rebuilt per episode. The predictor is not queried by the reference controller.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Observations and the compact world model}
+
+The agent receives the full top-down MiniGrid observation \cite{chevalierboisvert2023minigrid}
+rather than the default partial view, with grid height $H$ and width $W$. Symbolic inputs are
+$o_t\in\{0,1\}^{21\times H\times W}$ with one-hot channels for 11 object types, 6 colours and
+4 states. RGB inputs render the same full grid via \texttt{RGBImgObsWrapper(tile\_size=8)} with
+\texttt{highlight=False}; disabling the rotating field-of-view highlight alters rendering only,
+leaving dynamics, rewards and step limits unchanged.
+
+The encoder $E_\theta$, with learned weights $\theta$, maps each observation to a spatial latent
+grid
+\begin{equation}
+ z_t=E_\theta(o_t)\in\mathbb{R}^{C\times H\times W},\qquad C=16.
+\end{equation}
+On symbolic grids, $E_\theta$ applies two $1{\times}1$ convolutions (1{,}232 weights). On RGB
+images, it first embeds each $8{\times}8$ tile independently with a stride-8 convolution followed
+by $1{\times}1$ layers (7{,}760 weights). Neither encoder mixes information across cells, which
+preserves single-tile objects and supports arbitrary grid sizes without resizing.
+
+The action-conditioned predictor $P_\psi$, with weights $\psi$, applies a gated residual update:
+\begin{equation}
+ (g_t,\Delta_t)=F_\psi([z_t;e(a_t)]),\qquad
+ \hat z_{t+1}=P_\psi(z_t,a_t)=z_t+\sigma(g_t)\odot\Delta_t.
+ \label{eq:predictor}
+\end{equation}
+Here $a_t$ is the navigation action, $e(a_t)$ is its learned embedding broadcast across the grid,
+$[\,;\,]$ denotes channel concatenation, $F_\psi$ is a convolutional network, $g_t$ and
+$\Delta_t$ are gate logits and candidate updates matching the shape of $z_t$, $\sigma$ is the
+logistic sigmoid, and $\odot$ denotes element-wise multiplication. Small gate values attenuate
+updates on static tiles. The symbolic predictor uses a $3{\times}3$ output head (73{,}936
+weights), whereas the RGB predictor uses separate $1{\times}1$ heads (52{,}920 weights) and a
+different initialisation (Appendix~\ref{app:training}). Together, the world models contain
+75{,}168 symbolic and 60{,}680 RGB weights, excluding the non-neural controller components.
+
+\paragraph{Two-phase learning.}
+World-model trajectories are collected via reward-free random walks over the three navigation
+actions
+\begin{equation}
+ \mathcal{A}=\{\textsc{left},\textsc{right},\textsc{forward}\}.
+\end{equation}
+In Phase~1, the encoder trains by inverse dynamics to predict the action taken between consecutive
+frames. The symbolic encoder is regularised with VICReg variance and covariance terms, whereas the
+RGB encoder uses motion-weighted pooling and a local pixel-to-latent isometry loss. In Phase~2,
+the encoder is frozen and the predictor trains on five-step open-loop rollouts, feeding its own
+predicted latents back as inputs. Full training losses, budgets and modality details appear in
+Appendix~\ref{app:training}. Because the encoder is already frozen before Phase~2 begins,
+predictor training cannot alter the representation used for control.
+
+\paragraph{Why inverse dynamics rather than a joint latent-prediction loss.}
+When an encoder and a predictor are trained jointly on latent prediction alone, mapping every
+observation to the same latent makes prediction trivially perfect. Joint-embedding methods
+prevent this representation collapse with explicit regularisers such as VICReg
+\cite{bardes2022vicreg} or SIGReg \cite{balestriero2025lejepa}. Training the encoder first by
+inverse dynamics rules out complete collapse by construction, since a constant latent cannot
+identify the action taken, and inverse-dynamics accuracy reaches 100\% in our runs. VICReg
+variance and covariance terms are kept only as auxiliary regularisers on symbolic grids. This
+objective does not prevent dimensional collapse: effective ranks remain between 1.2 and 1.8
+out of 16 channels (Appendix~\ref{app:cost}), a limitation we report rather than resolve.
+
+\subsection{Latent perception and calibration}
+
+The controller extracts its own position, heading and salient targets directly from $z_t$,
+without accessing object labels or simulator coordinates. Self-calibration occurs once in the
+empty training room: four in-place rotations identify four orientation prototypes
+$p_d\in\mathbb{R}^C$ ($d\in\{0,1,2,3\}$), selecting the cell with the largest latent change on
+symbols and requiring four distinct views on RGB. Forward steps from the room centre then bind
+each orientation to a grid displacement vector $v_d\in\mathbb{R}^2$.
+
+System~2 reads a discrete pose given by the cell and orientation closest to a self-prototype,
+while System~1 uses a softly localised pose. Writing $z_t[:,i,j]$ for the latent at row $i$ and
+column $j$, we compute
+\begin{equation}
+ w_{ij}=\frac{\exp(-20\min_d\|z_t[:,i,j]-p_d\|_2)}
+ {\sum_{i',j'}\exp(-20\min_d\|z_t[:,i',j']-p_d\|_2)},\qquad
+ \bar\pi=\sum_{i,j}w_{ij}(i,j).
+ \label{eq:softpose}
+\end{equation}
+Here $i',j'$ index all grid cells, $\|\cdot\|_2$ is the Euclidean norm, and $\bar\pi$ is the
+weighted position. The soft self-vector $\bar z=\sum_{i,j}w_{ij}z_t[:,i,j]$ yields orientation
+weights proportional to $\exp(-20\|\bar z-p_d\|_2)$, whose weighted sum of $v_d$, normalised to
+unit length, defines the heading $h\in\mathbb{R}^2$.
+
+Saliency is defined as rarity in latent space, discounted near the agent's self-prototypes. For
+each cell $(i,j)$, let $r_{ij}$ be its mean distance to its $k=\max(3,\lfloor HW/8\rfloor)$
+nearest neighbours. Its saliency is
+\begin{equation}
+ s_{ij}=r_{ij}\big(1-\exp(-3\min_d\|z_t[:,i,j]-p_d\|_2)\big).
+\end{equation}
+Among the five highest-scoring cells, up to three exceeding $s_{ij}\geq0.35$ are kept as targets.
+This purely geometric rarity filter highlights keys, doors and goals without semantic labels.
+
+\subsection{System 1: automatically learned egocentric rules}
+\label{sec:s1}
+
+System~1 maps an adjacent subgoal to a navigation action. Let $\delta\in\mathbb{R}^2$ be the
+displacement from $\bar\pi$ to the subgoal, $u=\delta/\|\delta\|_2$ its unit direction when
+nonzero, and $h^\perp$ the heading rotated by $90^\circ$. The reference controller encodes
+\begin{equation}
+ \sigma_{\rm ego}=\big(\operatorname{sgn}_{0.5}(u\cdot h),
+                    \operatorname{sgn}_{0.5}(u\cdot h^\perp)\big),\qquad
+ \operatorname{sgn}_{0.5}(x)=
+ \begin{cases}1&x>0.5,\\-1&x<-0.5,\\0&\text{otherwise.}\end{cases}
+ \label{eq:ego}
+\end{equation}
+The two dot products capture forward/backward and lateral alignment, with zero displacement
+mapped to $(0,0)$. We refer to the resulting exact-rule controller as \emph{ACS2-ego}.
+
+Each rule stores an exact condition, an action, an anticipated state transition, a learned return
+estimate and an anticipation quality. New rules are generated automatically whenever no existing
+rule anticipates an observed transition, producing an interpretable reflex population without
+hand-written navigation policies. The state encoding, intrinsic reward, action set and update
+mechanism are specified by design (Appendix~\ref{app:s1updates}).
+
+System~1 trains for 600 episodes of at most 30 actions in Empty-Random-$5{\times}5$ with
+exploration probability 0.2 and randomly sampled adjacent interior subgoals. Letting $D_t$ be the
+Manhattan distance to the subgoal and $b_t\in\{0,1\}$ indicate subgoal completion, the intrinsic
+reward is
+\begin{equation}
+ r_t=b_t-0.02(1-b_t)+0.1(D_t-D_{t+1}),
+\end{equation}
+with bootstrapping halted upon completion. All rules are then frozen without conditional
+retraining. Across all development and prospective runs, the learned population comprises 27 to
+35 rules and passes the 16-neighbour-state verification check in Appendix~\ref{app:s1updates}.
+
+\subsection{System 2 and generic interaction}
+\label{sec:s2}
+
+System~2 builds an episodic graph indexed by grid positions decoded from latent perception. It
+tracks visited cells $V$, blocked cells $B$ and salient cells $T$ on which interaction has
+already been tried. Whenever a forward action leaves the observed self-position unchanged, the
+front cell is marked blocked directly from observation, with no dynamics prediction required.
+The graph and sets reset at the start of every episode while all neural weights and System~1
+rules remain frozen.
+
+At each step, System~2 first looks for a reachable salient cell outside $T\cup V$ and uses
+breadth-first search over visited unblocked cells to issue an adjacent subgoal along a shortest
+path. For a blocked salient target, it navigates to an adjacent visited cell before attempting
+to step into the target. When no salient target is immediately reachable, it selects an unvisited,
+unblocked frontier cell $f$ adjacent to $V$ by minimising
+\begin{equation}
+ \operatorname{score}(f)=d_G(f)+1.5\min_{s\in S}\|f-s\|_1,
+ \label{eq:frontier}
+\end{equation}
+where $d_G(f)$ is the graph distance from the agent, $S$ is the current set of salient targets,
+and $\|\cdot\|_1$ is Manhattan distance (the second term is omitted if $S$ is empty). System~1
+executes the chosen adjacent subgoal, paired with an anti-oscillation rule that prevents
+immediately reversing a rotation.
+
+If a forward move fails against a salient cell not in $T$, a generic interaction primitive tries
+\textsc{pickup} followed by \textsc{toggle}. A resulting latent change exceeding 0.1 in Euclidean
+norm reopens the cell and resets $T$; otherwise the cell is recorded in $T$. Although no rule
+names keys, doors or goals, selecting these two MiniGrid actions and the graph heuristics
+represents domain-specific engineering rather than general-purpose learned manipulation.
+Figure~\ref{fig:transparent} illustrates the resulting transparent decision loop on an unseen
+DoorKey-$8{\times}8$ RGB episode, showing five of the 35 learned ACS2-ego rules alongside the
+episodic graph constructed online.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig12_transparent_box.pdf}
+  \caption{Inspectable zero-shot decision making on an unseen DoorKey-$8{\times}8$ episode
+  (RGB, seed~5). Left: five representative rules from the 35 automatically learned, frozen
+  ACS2-ego reflexes, mapping egocentric subgoal alignment to navigation actions with learned
+  returns and anticipation quality. Right: the episodic System~2 graph built online during the
+  episode (9 nodes, 8 edges), chaining subgoals toward the key, through the door and to the goal
+  without object labels or hand-written navigation rules.}
+  \label{fig:transparent}
+\end{figure}
+
+\section{Experimental protocol}
+\label{sec:protocol}
+
+\paragraph{Development and prospective confirmation.}
+Our deterministic nine-world MiniGrid zero-shot benchmark uses five development training seeds
+(0--4), each fixing data collection, network initialisation, rule learning and policy randomness.
+Every agent is evaluated on the same 50 environment seeds (300--349) across nine MiniGrid tasks
+(Figure~\ref{fig:worlds}). All actions count toward the native environment step limits, including
+\textsc{pickup} and \textsc{toggle}, and success is defined as receiving a positive reward. Runs
+execute on CPU with two threads and reproduce the archived episode traces deterministically.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig10_worlds_overview.pdf}
+  \caption{Overview of the nine-world MiniGrid zero-shot benchmark rendered in RGB
+  (\texttt{highlight=False}). Left: Empty-$8{\times}8$, the sole world-model training room.
+  Right: the eight unseen evaluation worlds spanning room scaling, locked doors, corridors and
+  multi-room layouts, together with an executed OS-JEPA RGB trajectory on DoorKey-$8{\times}8$
+  that picks up the key, unlocks the door and reaches the goal in 17 steps.}
+  \label{fig:worlds}
+\end{figure}
+
+Development ablations on seeds 0--4 led us from an initial allocentric ACS2 agent with a
+one-step predictor prior to the reference ACS2-ego controller without prior. We then evaluated
+this reference configuration unchanged on five fresh training seeds (5--9) over the same 50
+test layouts. Before running seeds 5--9, three confirmation criteria were fixed in advance and recorded in the
+project documentation:
+\begin{itemize}
+ \item C1: System~1 passes the 16-state neighbour check on all five seeds;
+ \item C2: mean success is at least 95\% on each of the eight non-FourRooms tasks;
+ \item C3: without the prior, mean successful-episode length is no larger on DoorKey-$8{\times}8$
+       and SimpleCrossing, and FourRooms success is no lower, than with the prior.
+\end{itemize}
+Each criterion targets one claim. C1 checks the building block: for every combination of the
+four headings and the four adjacent subgoals, the frozen rules must select \textsc{forward} when
+the subgoal is ahead and a rotation otherwise. C2 checks zero-shot transfer; the 95\% threshold
+tolerates seed-level noise, and FourRooms is excluded because development runs had already
+identified it as the main residual failure. C3 checks the ablation claim conservatively:
+removing the predictor prior must not make control worse. The selected configuration was
+committed before execution (commit \texttt{2654fbb}, Appendix~\ref{app:prospective}).
+Because test layouts are shared with development, this protocol provides prospective confirmation
+across fresh training seeds rather than a blind evaluation on untouched test layouts.
+
+\paragraph{Reporting and uncertainty.}
+We report mean success and standard deviation across the five training seeds. Appendix tables
+also include descriptive 95\% Wilson intervals pooled across episodes, except on Empty tasks
+where fixed start and goal layouts mean intervals are taken over training seeds. Because
+evaluation episodes are paired across agents and deterministic policies can produce identical
+traces across seeds, pooled intervals are descriptive rather than tests of independent trials.
+Successful-episode lengths are conditioned on solved episodes, and a privileged shortest-path
+oracle is used solely for post-hoc failure analysis, never by the controller.
+
+\paragraph{Fixed-budget predictor comparison and RL baselines.}
+The fixed-budget predictor comparison (Section~\ref{sec:duel}) is a separate three-seed Apple
+MPS study on symbolic Empty-$8{\times}8$ trajectories, independent of the deterministic control
+benchmark. For external baselines, PPO is trained with environment reward on Empty-$8{\times}8$
+and evaluated zero-shot on the same MiniGrid test episodes. A second baseline pretrains a frozen
+RGB encoder with an action-conditioned LeJEPA (SIGReg) objective before training the same PPO
+head family on its latents (Section~\ref{sec:ppo}). Because training budgets and architectural
+priors differ across methods, these baselines contextualise transfer rather than forming a
+budget-matched ranking.
+
+\section{Results}
+\label{sec:experiments}
+
+\subsection{Fixed-budget predictor comparison: compact latent prediction}
+\label{sec:duel}
+
+For each of three seeds (42, 123, 7), we train and freeze a shared symbolic encoder, then train
+three candidate predictors on the same pool of 80 Empty-$8{\times}8$ random-walk episodes for
+300 Adam updates (batch size 64, learning rate $2\cdot10^{-3}$, five-step open-loop loss).
+Evaluation uses 40 held-out episodes; each predictor samples its own evaluation windows, and
+Apple MPS execution is not bit-reproducible.
+
+The three candidates are a gated residual local predictor (Gated), an ungated residual local
+predictor (Conway, referring to a learned convolutional update rather than the binary Game of
+Life rule), and a two-layer residual Transformer with learned positional embeddings. All three
+include a residual connection from the previous latent. Gated shares the RGB predictor
+architecture but trains here on symbolic latents under a separate budget, distinct from the
+symbolic world-model predictor used in the main benchmark (Appendix~\ref{app:training}).
+
+\begin{table}[t]
+ \centering
+ \caption{Fixed-budget predictor comparison: prediction error divided by persistence error,
+ mean $\pm$ sample standard deviation over three seeds. Shared encoder and trajectory pools,
+ separately sampled windows; one symbolic training room, no zero-shot test.}
+ \label{tab:duel}
+ \small
+ \input{tables/duel.tex}
+\end{table}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.75\linewidth]{fig6_predictor_duel.pdf}
+ \caption{Fixed-budget predictor comparison at a low-data budget. Dots show individual seeds.}
+ \label{fig:duel}
+\end{figure}
+
+At this budget, Gated reaches mean error/persistence ratios of 0.0097 at one step and 0.0250 at
+five steps, compared with 0.5922 and 0.5865 for the Transformer (Table~\ref{tab:duel},
+Figure~\ref{fig:duel}). The resulting ratios of mean errors are approximately 61 at one step and
+23 at five steps; against ungated Conway, the one-step ratio is about 7 (0.0670 versus 0.0097).
+Table~\ref{tab:duel} reports sample standard deviations, whereas the archived terminal log printed
+population standard deviations.
+
+While Gated achieves the lowest error under these conditions, this exploratory study tests a
+single room, three seeds and an untuned Transformer (73{,}704 weights versus 52{,}920 for Gated,
+without learning-rate search or warm-up, and bound to the training grid size by learned
+positions). Architecture, initialisation and optimisation vary together, so establishing a
+general learning-curve advantage requires a broader budget-controlled study.
+
+\subsection{Prediction quality of the benchmark world models}
+\label{sec:wmq}
+
+A useful dynamics model must outperform persistence, particularly on cells that actually move.
+Starting from $\hat z_t=z_t$, we unroll predicted latents using ground-truth actions and define
+the horizon-$k$ error-to-persistence ratio
+\begin{equation}
+ \rho_k=
+ \frac{\operatorname{mean}_{i,j}\|\hat z_{t+k}[:,i,j]-z_{t+k}[:,i,j]\|_2^2}
+ {\operatorname{mean}_{i,j}\|z_t[:,i,j]-z_{t+k}[:,i,j]\|_2^2},
+\end{equation}
+aggregated over held-out random-walk windows. Values below 1 beat copying the initial latent. We
+also evaluate $\rho_k$ restricted to changing cells satisfying
+$\|z_{t+k}[:,i,j]-z_t[:,i,j]\|_2>0.05$.
+
+\begin{table}[t]
+ \centering
+ \caption{Symbolic benchmark world model: error/persistence, all cells / changing cells, means
+ over five seeds. Empty-$8{\times}8$ is the training environment, with held-out trajectories.}
+ \label{tab:wm}
+ \small
+ \input{tables/world_model.tex}
+\end{table}
+
+Across all four evaluated worlds, the symbolic world model beats persistence on changing cells
+through five open-loop steps (Table~\ref{tab:wm}), with analogous RGB measurements in
+Table~\ref{tab:wmrgb}. Global scene accuracy is harder: at five steps over all cells in
+FourRooms, the ratio rises above persistence (1.068 symbolic, 1.454 RGB), even though
+changing-cell ratios remain low (0.079 and 0.170). Residual drift on unseen static structure
+therefore accumulates even when local motion is predicted accurately, reinforcing why prediction
+accuracy should be assessed independently of downstream control.
+
+\subsection{Reference control and prospective confirmation}
+\label{sec:reference}
+\label{sec:prospective}
+
+\begin{table}[t]
+ \centering
+ \caption{Success (\%, mean $\pm$ standard deviation over five training seeds, 50 test episodes
+ each). Reference: ACS2-ego without predictor prior. Development seeds 0--4 selected the
+ configuration; fresh seeds 5--9 confirm it under criteria fixed in advance. PPO alone uses symbolic
+ input; LeJEPA (SIGReg) + PPO uses a frozen RGB encoder. Both baselines use development seeds
+ 0--4 and a different training budget from OS-JEPA. All columns share the environment test seeds,
+ and Empty tasks have a single test layout.}
+ \label{tab:reference}
+ \resizebox{\linewidth}{!}{\input{tables/reference_ppo.tex}}
+\end{table}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\linewidth]{fig9_reference_agent.pdf}
+ \caption{Reference controller across development and fresh training seeds. Dots show individual
+ seeds; shared test layouts limit independence across measurements.}
+ \label{fig:reference}
+\end{figure}
+
+On the five fresh training seeds, the reference ACS2-ego controller achieves 100.0\% success on
+every test episode across all eight non-FourRooms tasks in both symbolic and RGB modalities
+(Table~\ref{tab:reference}, Figure~\ref{fig:reference}). On FourRooms, it reaches 64.0\%
+symbolically and 66.8\% on RGB (the 70.0\% symbolic figure in Appendix~\ref{app:prospective}
+belongs to XCSR without prior, not ACS2-ego). Every reference System~1 population passes the
+16-state check with 27 to 35 automatically learned rules. Mean successful path lengths on fresh
+seeds are 24.0 symbolic / 23.8 RGB steps on DoorKey-$8{\times}8$, and 40.8 / 43.2 on
+SimpleCrossing.
+
+Development seeds (0--4) reveal two small residual exceptions: 98.0\% on symbolic Unlock and
+90.8\% on RGB DoorKey-$5{\times}5$, where one seed solves 27 of 50 episodes. That RGB failure
+affects all tested System~1 variants identically, indicating a perception issue upstream of rule
+selection.
+
+All three criteria fixed in advance (C1--C3) are satisfied for both ACS2-ego and XCSR without prior
+in both modalities (Appendix~\ref{app:prospective}). On symbolic inputs without prior, all five
+fresh seeds produce identical traces and path lengths within each controller configuration,
+reflecting training consistency on shared test layouts rather than independent generalisation
+samples; RGB traces still vary across seeds on six of the nine worlds.
+
+\subsection{Ablations: representation, prediction and the control modules}
+\label{sec:abl2}
+
+\paragraph{Softly localised egocentric state removes classifier fragility.}
+The initial allocentric ACS2 controller succeeds on only three of five RGB training seeds; in
+both failing seeds, a single erroneous neighbour-state action causes navigation loops. By
+contrast, ACS2-ego and XCSR pass the 16-state check on all five seeds while sharing the exact
+same adjacent-subgoal setup, $-0.02$ step penalty, subgoal-terminal bootstrapping and return-only
+RGB action selection. The improvement therefore does not stem from changing the reward recipe.
+Because ACS2-ego combines soft localisation with an egocentric projection (whereas allocentric
+ACS2 uses a hard pose and different training random streams), we attribute the gain to the
+\emph{softly localised egocentric representation} as a whole rather than to coordinate frame
+alone. Full development ablations appear in Appendix~\ref{app:initial}.
+
+XCSR processes a continuous version of the same egocentric input and achieves similar
+performance, using 39 to 60 rules across all deterministic campaigns (45 to 57 on fresh seeds).
+It shows no established advantage over the more compact ACS2-ego on these grids, and both
+controllers output the same three discrete navigation actions.
+
+\paragraph{The one-step predictor prior degrades control.}
+Removing the predictor's one-step obstacle prior from fresh ACS2-ego seeds shortens mean
+successful episodes from 57.1 to 24.0 steps on symbolic DoorKey-$8{\times}8$ and from 74.5 to
+43.2 steps on RGB SimpleCrossing, while raising FourRooms success from 59.2\% to 64.0\%
+symbolically and from 49.2\% to 66.8\% on RGB. Path lengths can occasionally increase on tasks
+where removing the prior solves additional harder episodes, so lengths must be read alongside
+success rates.
+
+A diagnostic on the initial symbolic configuration explains the mechanism: 26.6\% of predicted
+blocked marks in DoorKey-$8{\times}8$ fall on free cells, alongside 7.2\% in SimpleCrossing and
+5.7\% in FourRooms (measured as proportions of predicted-blocked marks). These false alarms
+penalise valid frontiers and trigger costly detours, whereas an actual wall bump costs only a
+single action in MiniGrid. Removing the prior removes the sole control-time call to the
+predictor, establishing that the reported zero-shot control does not rely on imagined rollouts.
+
+\paragraph{Role of the episodic graph and generic interaction.}
+Module ablations re-run on the final reference agent with the same frozen checkpoints
+(Table~\ref{tab:ablationref} in Appendix~\ref{app:initial}) confirm the functional roles of both
+modules. With System~1 alone, aiming the frozen egocentric rules directly at the most salient
+cell, the agent still solves every empty room but drops to 6.0\% (symbolic) and 4.4\% (RGB) on
+SimpleCrossing and to 36.0\% and 34.8\% on FourRooms, versus 100\% and 64.0 to 66.8\% with the
+graph. Removing generic interaction leaves these worlds unchanged but drops DoorKey and Unlock
+from 100\% to 0\%. The earlier ablations of the initial configuration (Table~\ref{tab:ablation})
+show the same pattern.
+
+\subsection{PPO and LeJEPA (SIGReg) + PPO: transfer from one empty room}
+\label{sec:ppo}
+
+To benchmark monolithic reinforcement learning under the same single-room training regime, we
+train a PPO baseline \cite{schulman2017proximal} on the full symbolic one-hot grid with all
+seven MiniGrid actions. Three convolutional layers followed by adaptive average pooling to
+$4{\times}4$ (193{,}736 weights) handle arbitrary grid sizes without resizing. Five seeds train
+on Empty-$8{\times}8$ for 200{,}000 rewarded interactions and are evaluated greedily and by
+sampling with no weight updates (Appendix~\ref{app:repro}).
+
+PPO masters its training room in 11.0 steps but collapses to 0.0\% on every DoorKey and Unlock
+task (Table~\ref{tab:reference}, Figure~\ref{fig:transfer}). Sampled evaluation reaches 59.2\%
+on Empty-$16{\times}16$ (0.0\% greedy), 11.2\% on SimpleCrossing and 4.8\% on FourRooms,
+barely above the random baseline (6.4\% and 3.2\%).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig11_learning_vs_transfer.pdf}
+  \caption{Training convergence versus zero-shot transfer from Empty-$8{\times}8$. Left:
+  training success curves over 200{,}000 frames on Empty-$8{\times}8$ (development seeds 0--4,
+  mean $\pm$ one standard deviation), where both PPO and LeJEPA (SIGReg) + PPO converge to
+  99.6--100\%. Right: zero-shot transfer success (sampled mode for PPO baselines) across the
+  benchmark worlds compared against the frozen OS-JEPA RGB reference agent (egocentric LCS
+  without prior, prospective seeds 5--9).}
+  \label{fig:transfer}
+\end{figure}
+
+\paragraph{Adding a frozen LeJEPA-inspired RGB encoder before PPO.}
+To test whether modern JEPA-style representation learning alone unlocks transfer for a monolithic
+policy, we evaluate a local, action-conditioned adaptation of LeJEPA's SIGReg objective
+\cite{balestriero2025lejepa}. The same RGBPatchEncoder (7{,}760 weights) is pretrained for
+1{,}500 updates on 80 Empty-$8{\times}8$ RGB trajectories of up to 40 actions
+(\texttt{highlight=False}), backpropagating through both consecutive-frame branches with neither
+EMA nor stop-gradient. The loss combines next-latent squared prediction error with a SIGReg
+Epps--Pulley characteristic-function penalty toward a standard Gaussian across 256 random
+one-dimensional projections (weight $\lambda=0.05$, i.e., 0.95 prediction plus 0.05 SIGReg, where
+$\lambda$ denotes the regularisation weight rather than the PPO advantage parameter). The encoder
+is then frozen and paired with the same PPO ActorCritic architecture adapted to 16 latent
+channels (192{,}296 trainable weights), trained for 200{,}000 requested Empty-$8{\times}8$
+interactions (199{,}680 executed in full rollout blocks) with identical PPO hyperparameters.
+
+Every seed reaches 100\% training success in its final 50-episode window
+(Figure~\ref{fig:transfer}, left). At test time, however, Empty-$8{\times}8$ reaches 20.0\%
+greedy versus 100.0\% sampled. Sampled transfer improves over symbolic PPO on
+Empty-$16{\times}16$ (84.8\% versus 59.2\%), yet drops to 14.0\% on Empty-$5{\times}5$, 7.6\%
+on SimpleCrossing (0.4\% greedy) and 4.0\% on FourRooms (2.0\% greedy), while every DoorKey
+and Unlock task remains at 0.0\% in both modes (Table~\ref{tab:reference}). Thus, placing a
+frozen predictive RGB encoder in front of a monolithic PPO policy does not reproduce the
+zero-shot transfer achieved by our modular decomposition.
+
+Several caveats bound this comparison. We evaluated only the frozen-encoder regime (without joint
+fine-tuning or raw-pixel end-to-end PPO), and logged final pretraining effective ranks are 2.1 to
+2.8 out of 16 on training tile minibatches (computed via singular-value entropy rather than the
+covariance-eigenvalue metric used elsewhere in the benchmark). More broadly, budgets and priors
+are not matched: OS-JEPA uses at most 4{,}000 reward-free world-model interactions (3{,}200 RGB)
+and 18{,}000 intrinsically rewarded System~1 interactions plus calibration, alongside engineered
+graph, geometric and interaction routines, whereas PPO learns end-to-end from sparse reward
+without transfer-specific tuning. Note also that only 7{,}760 of the 60{,}680 RGB world-model
+weights are active during control, excluding the non-neural graph and perception routines.
+
+\section{Discussion, limitations and outlook}
+\label{sec:discussion}
+
+Our results separate three distinct findings. First, a gated local residual architecture supports
+compact latent dynamics prediction and outperforms an untuned Transformer at a fixed low-data
+budget. Second, automatically learned egocentric classifier rules yield a tiny, inspectable motor
+policy of 27 to 35 rules. Third, pairing those frozen reflexes with an episodic subgoal graph and
+generic interaction enables zero-shot transfer across unseen rooms, keys and locked doors. Crucially,
+the reference controller relies on inverse-dynamics perception rather than forward latent
+predictions, and because the encoder is frozen before predictor training, forward modelling has
+no indirect effect on control. Meanwhile, LeJEPA (SIGReg) + PPO improves sampled scaling on
+Empty-$16{\times}16$ but remains at 0.0\% on DoorKey and Unlock, reinforcing that modular
+decomposition rather than pretrained predictive features alone drives transfer in this setting.
+
+\paragraph{Limitations.}
+\begin{itemize}
+ \item \textbf{Full-grid, controlled rendering.} Both modalities observe the full top-down grid,
+       and RGB disables the rotating field-of-view highlight (\texttt{highlight=False}), which
+       disrupted an earlier pixel variant. Natural images, partial observability and rendering
+       invariance remain untested.
+ \item \textbf{Residual failures and exploration.} FourRooms remains at 64.0\% symbolic and
+       66.8\% RGB on fresh seeds, and one development RGB seed solves only 27 of 50
+       DoorKey-$5{\times}5$ episodes. In a post hoc diagnostic with the same frozen agents and the same 50
+       test layouts, changing only the step limit from 100 to 200 and 400 steps raised FourRooms
+       success to 100.0\% and 100.0\% (symbolic) and to 96.8\% and 100.0\% (RGB). Every failure
+       under the native limit ended while the agent was still discovering new cells, and none
+       followed a short periodic cycle, so the residual failures are exploration-bound rather than
+       reflex failures. Exploration remains inefficient, however: recovered episodes needed 137.8
+       (symbolic) and 154.4 (RGB) steps on average, against mean oracle shortest paths of 22.8 and
+       23.0 steps, which motivates more principled exploration, for instance MDP-based planning
+       over the episodic graph.
+ \item \textbf{Risky worlds.} In a post hoc zero-shot test on LavaCrossingS9N1 and LavaGapS5
+       with the same frozen agents (training seeds 5 to 9, 50 test layouts), the reference agent
+       never succeeds in a symbolic episode, with or without the one-step predictor prior (without the prior, every LavaGapS5 episode and 99.2\% of LavaCrossingS9N1 episodes end in lava, the rest time out),
+       although lava appears among the salient targets at reset in every symbolic layout. RGB
+       success stays between 2.4\% and 19.2\%, with high variance across seeds. A world model
+       trained only in safe rooms does not protect the agent from a hazard it never experienced;
+       learning risk from experience is left to future work.
+ \item \textbf{Engineered structure.} Grid coordinates, four calibrated orientations, adjacent
+       subgoals, rarity thresholds, frontier weights, generic interaction actions and
+       anti-oscillation are engineered priors within which System~1 rules are learned. The
+       softly localised egocentric comparison does not isolate coordinate frame alone.
+ \item \textbf{Statistical and comparative scope.} Fresh training seeds share the 50 test
+       layouts with development, Empty layouts repeat, and identical deterministic traces
+       preclude treating pooled episodes as independent trials. The fixed-budget predictor
+       comparison uses three MPS seeds and an untuned Transformer. Both PPO baselines use a
+       single untuned setting with symbolic PPO on one-hot grids and LeJEPA + PPO restricted to
+       a frozen encoder; budget-matched comparisons, joint fine-tuning, target-task PPO and
+       model-based agents such as DreamerV3 \cite{hafner2025mastering} remain to be evaluated.
+ \item \textbf{Prediction and representation scope.} Global five-step prediction degrades below
+       persistence on unseen FourRooms structure despite accurate changing-cell ratios. Latent
+       representations exhibit low effective rank (Appendix~\ref{app:cost}), and the predictor
+       has no demonstrated control benefit in the reference system.
+\end{itemize}
+
+\paragraph{Outlook and open directions.}
+In a safe, closed-loop observable environment where bumping into a wall carries no irreversible
+penalty, frozen reflexes paired with an episodic graph are sufficient and render forward latent
+prediction superfluous at control time. By contrast, in risky environments where unsafe contact
+is costly or irreversible (such as lava, cliffs or physical robots), or when planning and learning
+must rely on imagined rollouts, forward latent prediction regains a central role. A natural next
+question is therefore how to couple our compact gated local predictor with safety-critical or
+imagination-based control. Extending the framework to continuous control
+will require temporal or proprioceptive inputs, continuous-action policies and rigorous checks
+against zero-action baselines, as exploratory continuous-control attempts remain unvalidated.
+Coordinate-free latent graphs, adaptive consolidation, rendering robustness under
+\texttt{highlight=True} and a broader controlled extension of the predictor comparison likewise
+remain open research directions; archived prototypes are retained in the repository for
+transparency.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have shown that a compact patch encoder and gated local predictor learn accurate local latent
+dynamics on MiniGrid, outperforming an untuned Transformer in a fixed-budget comparison, while
+frozen, automatically learned ACS2-ego reflexes paired with episodic subgoals and generic
+interaction achieve zero-shot transfer from a single empty room. On five fresh training seeds,
+the reference controller solves 100.0\% of test episodes across eight tasks in both symbolic
+and RGB modalities, and reaches 64.0\% (symbolic) and 66.8\% (RGB) on FourRooms, whereas PPO
+and LeJEPA (SIGReg) + PPO remain at 0.0\% on all DoorKey and Unlock tasks. Because the
+reference controller invokes the encoder but never the predictor, the central lesson is clear:
+compact latent prediction and zero-shot control utility should be evaluated separately, and
+tiny, inspectable frozen reflexes can generalise remarkably far when episodic planning supplies
+their subgoals.
+
+\section*{Reproducibility statement}
+All reported measurements derive from archived logs and generated tables. The repository,
+\url{https://github.com/osagit/OS-JEPA}, provides the source code, episode records and asset
+generators. Appendix~\ref{app:repro} maps every experiment in this paper to its exact scripts
+and log directories, separating deterministic benchmark campaigns from exploratory MPS runs.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Initial configuration and its module ablations}
+\label{app:initial}
+
+The first E13 configuration used allocentric ACS2 with a predictor-derived obstacle prior. It
+was fixed before the subsequent ablations and evaluated on development seeds 0--4. It is retained
+here to document selection of the reference agent, not as a second reference result.
+
+\paragraph{Allocentric state and training difference.}
+Let $\pi=(i,j)$ and $d$ be the hard self-position and orientation read from the closest latent
+self-prototype, and let $\pi^g=(i^g,j^g)$ be the subgoal position. The initial state was
+\begin{equation}
+ \sigma_{\rm allo}=
+ \big(d,\operatorname{sgn}(i^g-i),\operatorname{sgn}(j^g-j)\big),
+\end{equation}
+where $\operatorname{sgn}$ returns $-1$, $0$ or $1$ according to the sign of its argument.
+Symbolic initial training selected arbitrary interior subgoals, omitted the $-0.02$ step penalty
+and stopped bootstrapping on subgoal or environment termination. Initial RGB training already
+used adjacent subgoals, the step penalty and subgoal-terminal bootstrapping. Thus the symbolic
+allocentric/egocentric contrast changes both state and recipe, whereas RGB holds these recipe
+choices fixed. RGB still changes hard versus soft pose extraction and the random training stream,
+so neither comparison is a strict frame-only experiment.
+
+\paragraph{One-step predictor prior.}
+Before acting, the initial agent predicts a \textsc{forward} action. If the predicted self-position
+does not move, it adds the front cell to a predicted-blocked set $P$. The frontier score then adds
+$20\mathbb{1}[f\in P]$ to Equation~\ref{eq:frontier}, where $\mathbb{1}$ denotes an indicator
+(equal to one when its condition holds, zero otherwise). The reference has no such set or penalty
+and never calls the predictor. Observed failed moves still update the blocked set $B$.
+
+\begin{table}[t]
+ \centering
+ \caption{Initial symbolic configuration: mean $\pm$ standard deviation over five training seeds,
+ 50 test episodes each. Intervals are descriptive pooled Wilson intervals, except $^\dagger$Empty
+ (one test layout, interval over training seeds). Steps condition on success.}
+ \label{tab:main}
+ \resizebox{\linewidth}{!}{\input{tables/main_results.tex}}
+\end{table}
+
+The initial agent succeeds in 245 of 250 Unlock episodes and 158 of 250 FourRooms episodes,
+with 100\% success elsewhere (Table~\ref{tab:main}). Its successful path lengths relative to
+the oracle are 1.03 to 1.16 on Empty, 1.71 on FourRooms and 4.48 on SimpleCrossing. These are
+\emph{initial-configuration} path-efficiency measurements, not reference-controller costs.
+
+\begin{table}[t]
+ \centering
+ \caption{Module ablations of the initial symbolic configuration, not the final reference agent.
+ Success (\%), mean $\pm$ standard deviation over five training seeds.}
+ \label{tab:ablation}
+ \small
+ \input{tables/ablation.tex}
+\end{table}
+
+\emph{S1 only} aims the frozen allocentric rules directly at the most salient cell.
+\emph{Full w/o interaction} removes the generic interaction primitive.
+\emph{S1+blocked} is an older variant trained for 150 episodes in Empty-$5{\times}5$ with
+an additional predicted-blocked bit and environment reward. A replay-based predictor update,
+inspired by AdaJEPA \cite{wang2026adajepa}, improves wall detection but not reliable control:
+only one of five seeds succeeds on Empty. An archived rerun improves FourRooms wall detection
+from 21.7\% to 100\% but does not reproduce an earlier single-run empty-room success. This
+variant is not part of the frozen reference architecture.
+
+\begin{table}[t]
+ \centering
+ \caption{Module ablations re-run on the final reference agent (ACS2-ego without prior), with
+ the frozen checkpoints of training seeds 5 to 9. Success (\%), mean $\pm$ standard deviation
+ over the five seeds (shown only when nonzero), symbolic / RGB. Random ignores observations.
+ The re-run reference matches the saved results in all 2{,}250 episodes per modality.}
+ \label{tab:ablationref}
+ \small
+ \resizebox{\linewidth}{!}{\input{tables/ablation_reference.tex}}
+\end{table}
+
+On the final reference, \emph{S1 only} aims the frozen egocentric rules directly at the most
+salient cell, with no episodic graph and no interaction primitive.
+
+\begin{table}[t]
+ \centering
+ \caption{Development ablations: success (\%), with mean successful-episode length in parentheses.
+ ACS2 without further qualifier is allocentric; ACS2 ego and XCSR use egocentric inputs.
+ Unmarked ego columns retain the prior; ``no prior'' removes it. ``='' reuses the same rules as
+ the preceding controller column. These contrasts led to selection of the reference.}
+ \label{tab:abl2}
+ \resizebox{\linewidth}{!}{\input{tables/ablation_prior_ego.tex}}
+\end{table}
+
+Table~\ref{tab:abl2} records the development contrasts. For example, initial symbolic
+DoorKey-$8{\times}8$ falls from 70.8 to 25.4 successful-episode steps without the prior. XCSR
+falls from 62.9 to 24.0. These reductions are not a universal multiplicative effect, and do not
+license transferring an allocentric diagnostic to every controller or modality.
+
+\section{RGB development failures and the post hoc diagnostic}
+\label{app:rgb}
+
+\begin{table}[t]
+ \centering
+ \caption{Initial configuration on symbols and RGB, five seeds. The S1 gate ($^\ddagger$) is a
+ post hoc diagnostic: retrain on other Empty-Random-$5{\times}5$ training episodes until the
+ neighbour check passes, only for the two failing seeds. It is not the reference training rule.}
+ \label{tab:rgb}
+ \small
+ \input{tables/rgb.tex}
+\end{table}
+
+Two of five initial RGB seeds fail one of 16 neighbour checks: for one orientation a subgoal
+straight ahead produces a turn rather than \textsc{forward}. They loop despite a predictor that
+beats persistence. Retraining only System~1 on other training episodes until the check passes
+(two attempts for one seed, three for the other) recovers performance on most tasks, but leaves
+DoorKey-$5{\times}5$ at 90.8\% and FourRooms at 49.2\%. The criterion was chosen after seeing
+the failure and is diagnostic, not prospective evidence. No test episode was used as training data.
+The final reference instead uses ACS2-ego without conditional retraining and was confirmed on
+fresh training seeds.
+
+Earlier three-seed RGB experiments used MPS and are exploratory predecessors, not additional
+independent E13 confirmation. The archived rerun reports seven tasks at 100\%, SimpleCrossing
+85.0\% and FourRooms 51.7\%; the researcher's earlier unarchived numerical report is not used as
+a paper result. The preserved rerun log is listed in Appendix~\ref{app:repro}.
+
+\section{Classifier updates and the continuous-input variant}
+\label{app:s1updates}
+
+\paragraph{Reduced ACS2.}
+A classifier is $(c,a,e,q,\kappa)$, where $c$ is an exact input condition, $a$ an action,
+$e$ the anticipated state change, $q$ its return estimate and $\kappa\in[0,1]$ its anticipation
+quality. For current state $\sigma$, the match set $M(\sigma)$ contains classifiers with
+$c=\sigma$. After action $a$ produces next state $\sigma'$ and reward $r$, matching rules with
+that action update
+\begin{equation}
+ q\leftarrow q+\alpha\big(r+\gamma\max_{M(\sigma')}q-q\big),
+ \qquad \alpha=0.25,\quad\gamma=0.95.
+\end{equation}
+The next-state maximum is zero on a terminal subgoal or an empty match set. The quality increases
+by 0.1, capped at 1, for a correct anticipated effect, and decreases by 0.1, floored at 0,
+otherwise. If no rule anticipates the observed effect, a new exact rule is created. There is no
+genetic algorithm, wildcard generalisation or hand-written reflex population.
+
+On symbolic inputs, greedy action selection maximises $q(1+\kappa)/2$; on RGB it maximises
+$q$ alone. The 16-state check considers four headings and four adjacent subgoals: aligned states
+must select \textsc{forward}, nonaligned states a rotation. It is a local action check, not an
+end-to-end navigation guarantee. The allocentric check directly supplies discrete states; the
+egocentric check constructs latent observations and passes them through the feature extractor.
+
+\paragraph{Continuous-input XCSR.}
+XCSR uses the vector
+\begin{equation}
+ x=\big[u\cdot h,\ u\cdot h^\perp,\ \min(\|\delta\|_2,2)/2\big]
+ \in[-1,1]^2\times[0,1],
+\end{equation}
+with $u,h,\delta$ defined in Section~\ref{sec:s1}. Its third component is clipped distance.
+Each rule covers a box $[\ell,\upsilon]\subset\mathbb{R}^3$, with lower and upper bounds
+$\ell,\upsilon$, and predicts a return $p$ for one discrete action. It also stores prediction
+error $\varepsilon$ and fitness $F$. For action $a$, the prediction array
+$\operatorname{PA}(x,a)$ is the fitness-weighted average of matching predictions. Selection
+maximises this array; a covering rule is created when an action lacks a match during training.
+
+The return target is $R=r+\gamma\max_a\operatorname{PA}(x',a)$, where $x'$ is the next
+input, $r$ the intrinsic reward and $\gamma=0.95$; the future term vanishes at subgoal completion.
+With $p_{\rm old}$ the pre-update prediction, the action-set rules update
+\begin{equation}
+ p\leftarrow p+\beta'(R-p),\qquad
+ \varepsilon\leftarrow\varepsilon+\beta'(|R-p_{\rm old}|-\varepsilon),\qquad
+ F\leftarrow F+\beta\left(\frac{k}{\sum k}-F\right).
+\end{equation}
+Here $\beta=0.2$, $\beta'=1/n$ for rule experience $n<1/\beta$ and $\beta$ otherwise.
+The accuracy is $k=1$ below error threshold $\varepsilon_0=0.05$ and
+$k=\alpha_{\rm acc}(\varepsilon/\varepsilon_0)^{-\nu}$ otherwise, with
+$\alpha_{\rm acc}=0.1$ and $\nu=5$; the sum runs over the action set. Covering half-widths are
+uniform in $[0.15,0.45]$, low-fitness rules are pruned under a 200-rule cap, and there is no
+genetic algorithm. Training uses the adjacent-subgoal recipe of Section~\ref{sec:s1}.
+
+Hyperparameters were selected in the earlier prototype on seeds 42, 123, 7, 99 and 2026, not
+retuned on deterministic development seeds. On seeds 0--4, XCSR uses 45--60 rules symbolically
+and 39--59 on RGB; on fresh seeds it uses 45--55 and 48--57, respectively. Its smaller population
+relative to \emph{allocentric} ACS2 is not an advantage over ACS2-ego. These experiments test
+continuous inputs to discrete actions, not continuous motor control.
+
+\section{Training losses and modality-specific details}
+\label{app:training}
+
+\paragraph{Symbolic encoder.}
+Phase~1 uses 100 random-walk episodes of at most 40 steps in Empty-$8{\times}8$, then 250 Adam
+updates with batch 64 and learning rate $2\cdot10^{-3}$. Its objective is
+\begin{equation}
+ \mathcal{L}_1=\operatorname{CE}(I(z_t,z_{t+1}),a_t)
+                 +0.1\mathcal{L}_{\rm var}+0.02\mathcal{L}_{\rm cov}.
+\end{equation}
+$I$ is an inverse-dynamics head: a $3{\times}3$ convolution on
+$[z_t;z_{t+1};z_{t+1}-z_t]$, spatial max-pooling and a linear action classifier.
+$\operatorname{CE}$ denotes cross-entropy. Treating every cell in the batch as a latent sample,
+let $s_c$ be the standard deviation of channel $c$ and $\Sigma$ its channel covariance matrix.
+The VICReg terms are
+\begin{equation}
+ \mathcal{L}_{\rm var}=\frac1C\sum_{c=1}^C\max(0,1-s_c),\qquad
+ \mathcal{L}_{\rm cov}=\frac1C\sum_{c\ne c'}\Sigma_{cc'}^2,
+ \qquad s_c=\sqrt{\operatorname{Var}(z_c)+10^{-4}}.
+\end{equation}
+Indices $c,c'$ label latent channels; $\operatorname{Var}$ is variance over batch cells.
+
+\paragraph{Symbolic predictor.}
+The encoder is frozen. The predictor has an action embedding of dimension $C$, two hidden
+$3{\times}3$ convolutions and a $3{\times}3$ head that emits gate and update. The head weights
+and biases start at zero, making the initial output exactly persistence. Phase~2 uses 400 Adam
+updates, learning rate $10^{-3}$, batch 64, with rollout horizon $K=5$:
+\begin{equation}
+ \mathcal{L}_2=\frac1K\sum_{k=1}^K
+ \operatorname{mean}\big(w_k\odot(\hat z_{t+k}-z_{t+k})^2\big),\qquad
+ w_k=1+10\mathbb{1}[\|z_{t+k}-z_{t+k-1}\|_2>0.05].
+\end{equation}
+The norm is over channels per cell; the mean covers batch, channels and cells. The mask weights
+changing cells 11 times as much as unchanged cells. Predictions unroll from $z_t$ on their own
+outputs using the recorded actions. This loss mask compares consecutive targets, unlike the
+initial-to-horizon changing-cell mask used for evaluation.
+
+\paragraph{RGB encoder and predictor.}
+RGB training uses 80 episodes of at most 40 steps and 250 encoder updates, with the same encoder
+learning rate and batch size as the symbolic phase. The inverse-dynamics head pools features
+weighted by $\|z_{t+1}[:,i,j]-z_t[:,i,j]\|_2$, rather than unweighted spatial pooling, to focus on
+moving tiles. A local isometry objective matches root-mean-square latent distances to twice the
+corresponding pixel distances: it uses random tile pairs and temporal pairs of tiles that change.
+The encoder objective adds inverse-dynamics cross-entropy, this isometry loss and
+$0.01\operatorname{mean}(z_t^2)$, where the mean covers batch, channels and cells. RGB does not
+use the symbolic VICReg objective.
+
+The RGB predictor embeds actions in eight dimensions, uses two hidden $3{\times}3$ convolutions
+and separate $1{\times}1$ gate/update heads, with gate bias initialised to $-2$. It does not start
+exactly at persistence. Phase~2 runs for 600 Adam updates, learning rate $2\cdot10^{-3}$ and
+batch 64, with a robust element-wise loss
+\begin{equation}
+ \ell_\beta(e)=\beta\log\cosh(e/\beta),\qquad\beta=0.2,
+\end{equation}
+where $e$ is a scalar prediction error and $\beta$ its transition scale. The gradient is
+$\tanh(e/\beta)$, bounded by one in magnitude. The objective averages over latent elements and
+five rollout steps. It is quadratic near zero and linear in magnitude for large errors, without
+being a bounded loss value.
+
+The J17 Gated network uses this RGB predictor architecture, but receives symbolic latents and
+trains with unweighted mean-squared error for 300 updates, learning rate $2\cdot10^{-3}$.
+Its architecture, data modality and training recipe must therefore not be conflated. The
+Transformer has learned absolute positions and a residual output, correcting an earlier project
+comparison in which the identity path was missing.
+
+\begin{table}[t]
+ \centering
+ \caption{RGB E13 world model: error/persistence, all cells / changing cells, means over five
+ seeds. The model was trained only on Empty-$8{\times}8$.}
+ \label{tab:wmrgb}
+ \small
+ \input{tables/world_model_rgb.tex}
+\end{table}
+
+\section{Full prospective and reference records}
+\label{app:prospective}
+
+\begin{table}[t]
+ \centering
+ \caption{Prospective seeds 5--9, success (\%) and mean successful-episode length in parentheses.
+ Criteria were fixed before execution. ACS2-ego without prior is the reference configuration;
+ XCSR's 70.0\% symbolic FourRooms result is a separate variant.}
+ \label{tab:prospective}
+ \resizebox{\linewidth}{!}{\input{tables/prospective.tex}}
+\end{table}
+
+\begin{table}[t]
+ \centering
+ \caption{Reference agent with descriptive Wilson intervals and successful-episode lengths.
+ $^\dagger$Empty has one test layout; its interval uses training seeds. Other intervals pool
+ repeated episodes across agents and should not be read as accounting for their dependence.}
+ \label{tab:referencefull}
+ \resizebox{\linewidth}{!}{\input{tables/reference.tex}}
+\end{table}
+
+The selected configurations were committed for confirmation before the prospective campaigns
+(commit \texttt{2654fbb}). The logs record unchanged code and hyperparameters. Fresh seeds
+alter the learned models and rules, not the environment test-seed list. C1 concerns the local
+System~1 action check; C2 task success; C3 lengths on two tasks and FourRooms success. None
+requires success on entirely new test layouts, matched-budget superiority to PPO, or a control
+benefit from the predictor. The development exceptions remain part of the evidence even though
+all fresh seeds satisfy the criteria.
+
+\section{Representation rank and historical costs}
+\label{app:cost}
+
+Effective rank is the exponential of the entropy of normalised latent-covariance eigenvalues;
+it equals the channel count when all channels carry the same variance. In archived runs it ranges
+from 1.24 to 1.82 out of 16 for symbolic E13 and from 1.5 to 1.8 for the duel; RGB has
+$1.54\pm0.05$. Symbolic per-dimension standard deviation is about 0.45; RGB ranges from 0.29
+to 0.36. The symbolic value remains below the VICReg target of one. Inverse-dynamics accuracy
+nevertheless reaches 100\%, and the perception routines are usable in this setting. Whether this
+is useful compression or partial collapse harmful to richer inputs remains unresolved.
+
+The initial symbolic configuration takes $78.9\pm0.3$ seconds for world-model learning and
+$1.13\pm0.16$ seconds for System~1 on an Apple M1 Pro CPU with two threads, yielding
+$113\pm1.2$ rules. These are archived initial-configuration measurements, not timing claims for
+the final ACS2-ego controller, whose population is 27 to 35 rules. Wall-clock costs depend on
+machine load and implementation. The model counts exclude temporary inverse-dynamics training
+heads; control additionally requires prototypes, a rule population, an episodic graph and
+hand-designed routines. Parameter counts alone are not end-to-end memory or latency comparisons.
+
+\section{Reproducibility and source map}
+\label{app:repro}
+
+{\raggedright
+All numerical measurements are read from archived logs. Tables and figures are regenerated by
+\path{scripts/generate_paper_assets.py}; the tables included here preserve their generated values.
+The exact episode records, not rounded table entries, are the source for further analysis.\par
+\emph{Deterministic E13 campaigns}, CPU, two threads per run:
+\path{experiments/E13_benchmark_reproductible/run_benchmark.py} produces symbolic and RGB
+initial results, the post hoc System~1 diagnostic, XCSR comparisons and the prior/representation
+ablations on seeds 0--4. Reference development records are in
+\path{artifacts/logs/E13_reference_dev/} and \path{artifacts/logs/E13_rgb_reference_dev/}; fresh
+seeds 5--9 are in \path{artifacts/logs/E13_prospective/} and
+\path{artifacts/logs/E13_rgb_prospective/}. The prospective Markdown table combines both
+modalities under the symbolic campaign directory. The prior diagnostic is
+\path{artifacts/logs/E13_ablations/diag_pred_prior.log}; it is analysis of initial symbolic
+models, not a controller input.\par
+\emph{PPO}:
+\path{experiments/E13_benchmark_reproductible/ppo_baseline.py}, seeds 0--4, logs in
+\path{artifacts/logs/E13_ppo/}. Training uses eight parallel environments, generalised advantage
+estimation with parameter $\lambda=0.95$, clipping ratio 0.2 and entropy coefficient 0.01.
+Both sampled and greedy policies are evaluated. The random baseline samples uniformly over the
+seven MiniGrid actions. \path{oracle_shortest_paths.py} supplies privileged analysis only.\par
+\emph{LeJEPA (SIGReg) + PPO}: \path{experiments/E13_lejepa_baseline/eval_lejepa_ppo.py}, seeds 0--4,
+50 test episodes, records under \path{artifacts/logs/E13_lejepa_baseline/}. Pretraining uses AdamW
+at $10^{-3}$, weight decay $10^{-4}$, batch 64, 1{,}500 updates; SIGReg integrates over 17 points
+in $[-5,5]$. The encoder is frozen before PPO. The last logged PPO blocks contain 199{,}680 actual
+interactions for the requested 200{,}000 budget. Seed JSONs preserve episode outcomes and PPO
+curves, text logs preserve training diagnostics. No encoder or policy checkpoints, initial source
+hash, or independent predictive evaluation against persistence were saved in this campaign. The
+experiment README specifies reproduction and the limitations of its training rank diagnostic.
+Its generated comparison now uses ACS2-ego without prior; the original archived terminal table
+used the obsolete RGB \texttt{full} agent and is retained as historical output, not the reference.\par
+\emph{Exploratory MPS campaigns}:
+\path{experiments/E12_spatial_minigrid/duel_predictors.py}, seeds 42, 123 and 7, log
+\path{artifacts/logs/E12_original/duel_predictors_seeds42-123-7.log}.
+The archived earlier RGB rerun is
+\path{artifacts/logs/E12_original/subgoal_rgb_highlightFalse_seeds42-123-7.log}.
+The earlier XCSR prototype and script snapshots are under
+\path{artifacts/logs/E12_original/J16_proto/}. MPS runs are not bit-reproducible; snapshots and
+recorded hashes identify their scripts, not deterministic numerical outcomes.\par
+Software recorded for the campaigns: Python 3.14.7, PyTorch 2.15.0, Gymnasium 1.4.0,
+MiniGrid 3.3.0 and NumPy 2.5.5, on an Apple M1 Pro. Repository:
+\url{https://github.com/osagit/OS-JEPA}. The 2004 robotics thesis is cited by its bibliographic
+metadata; its intended deposit location \path{archive/dea_2004/} is not yet populated, and no
+available thesis scan is asserted.\par}
+
+\end{document}

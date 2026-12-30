@@ -1,0 +1,6053 @@
+{
+ "seed": 2,
+ "train_time_s": 415.6216250829748,
+ "n_params_encoder": 7760,
+ "n_params_head": 192296,
+ "frames": 200000,
+ "curve": [
+  {
+   "update": 2,
+   "frames": 2048,
+   "return": 0.09091796875,
+   "length": 237.25,
+   "success": 25.0
+  },
+  {
+   "update": 3,
+   "frames": 3072,
+   "return": 0.09091796875,
+   "length": 237.25,
+   "success": 25.0
+  },
+  {
+   "update": 4,
+   "frames": 4096,
+   "return": 0.059399414062499996,
+   "length": 244.4375,
+   "success": 18.75
+  },
+  {
+   "update": 5,
+   "frames": 5120,
+   "return": 0.09177389705882352,
+   "length": 236.58823529411765,
+   "success": 23.52941176470588
+  },
+  {
+   "update": 6,
+   "frames": 6144,
+   "return": 0.14806189903846154,
+   "length": 223.73076923076923,
+   "success": 34.61538461538461
+  },
+  {
+   "update": 7,
+   "frames": 7168,
+   "return": 0.17297952586206897,
+   "length": 217.58620689655172,
+   "success": 37.93103448275862
+  },
+  {
+   "update": 8,
+   "frames": 8192,
+   "return": 0.18388392857142857,
+   "length": 215.88571428571427,
+   "success": 42.857142857142854
+  },
+  {
+   "update": 9,
+   "frames": 9216,
+   "return": 0.17819695723684212,
+   "length": 217.28947368421052,
+   "success": 42.10526315789473
+  },
+  {
+   "update": 10,
+   "frames": 10240,
+   "return": 0.1643199573863636,
+   "length": 220.25,
+   "success": 38.63636363636363
+  },
+  {
+   "update": 11,
+   "frames": 11264,
+   "return": 0.17424368351063826,
+   "length": 217.93617021276594,
+   "success": 40.42553191489361
+  },
+  {
+   "update": 12,
+   "frames": 12288,
+   "return": 0.152015625,
+   "length": 223.0,
+   "success": 36.0
+  },
+  {
+   "update": 13,
+   "frames": 13312,
+   "return": 0.161046875,
+   "length": 221.0,
+   "success": 38.0
+  },
+  {
+   "update": 14,
+   "frames": 14336,
+   "return": 0.161046875,
+   "length": 221.0,
+   "success": 38.0
+  },
+  {
+   "update": 15,
+   "frames": 15360,
+   "return": 0.16041406249999998,
+   "length": 221.18,
+   "success": 38.0
+  },
+  {
+   "update": 16,
+   "frames": 16384,
+   "return": 0.172890625,
+   "length": 218.2,
+   "success": 40.0
+  },
+  {
+   "update": 17,
+   "frames": 17408,
+   "return": 0.1595,
+   "length": 221.44,
+   "success": 38.0
+  },
+  {
+   "update": 18,
+   "frames": 18432,
+   "return": 0.2059296875,
+   "length": 209.94,
+   "success": 44.0
+  },
+  {
+   "update": 19,
+   "frames": 19456,
+   "return": 0.2421328125,
+   "length": 200.78,
+   "success": 48.0
+  },
+  {
+   "update": 20,
+   "frames": 20480,
+   "return": 0.2577734375,
+   "length": 196.9,
+   "success": 50.0
+  },
+  {
+   "update": 21,
+   "frames": 21504,
+   "return": 0.29084375,
+   "length": 189.2,
+   "success": 56.00000000000001
+  },
+  {
+   "update": 22,
+   "frames": 22528,
+   "return": 0.3525625,
+   "length": 173.92,
+   "success": 64.0
+  },
+  {
+   "update": 23,
+   "frames": 23552,
+   "return": 0.4369140624999999,
+   "length": 153.34,
+   "success": 76.0
+  },
+  {
+   "update": 24,
+   "frames": 24576,
+   "return": 0.5161796875,
+   "length": 132.5,
+   "success": 82.0
+  },
+  {
+   "update": 25,
+   "frames": 25600,
+   "return": 0.64603125,
+   "length": 97.84,
+   "success": 90.0
+  },
+  {
+   "update": 26,
+   "frames": 26624,
+   "return": 0.7270234374999999,
+   "length": 75.94,
+   "success": 94.0
+  },
+  {
+   "update": 27,
+   "frames": 27648,
+   "return": 0.7823515624999999,
+   "length": 61.34,
+   "success": 98.0
+  },
+  {
+   "update": 28,
+   "frames": 28672,
+   "return": 0.7937734374999998,
+   "length": 58.66,
+   "success": 100.0
+  },
+  {
+   "update": 29,
+   "frames": 29696,
+   "return": 0.8098750000000001,
+   "length": 54.08,
+   "success": 100.0
+  },
+  {
+   "update": 30,
+   "frames": 30720,
+   "return": 0.7874843750000001,
+   "length": 59.88,
+   "success": 98.0
+  },
+  {
+   "update": 31,
+   "frames": 31744,
+   "return": 0.7937421874999999,
+   "length": 58.1,
+   "success": 98.0
+  },
+  {
+   "update": 32,
+   "frames": 32768,
+   "return": 0.7839687500000001,
+   "length": 60.88,
+   "success": 98.0
+  },
+  {
+   "update": 33,
+   "frames": 33792,
+   "return": 0.7780625000000001,
+   "length": 62.56,
+   "success": 98.0
+  },
+  {
+   "update": 34,
+   "frames": 34816,
+   "return": 0.7928984374999999,
+   "length": 58.34,
+   "success": 98.0
+  },
+  {
+   "update": 35,
+   "frames": 35840,
+   "return": 0.8531171875,
+   "length": 41.78,
+   "success": 100.0
+  },
+  {
+   "update": 36,
+   "frames": 36864,
+   "return": 0.8606093749999998,
+   "length": 39.08,
+   "success": 98.0
+  },
+  {
+   "update": 37,
+   "frames": 37888,
+   "return": 0.8558984375000002,
+   "length": 40.42,
+   "success": 98.0
+  },
+  {
+   "update": 38,
+   "frames": 38912,
+   "return": 0.8660546875000001,
+   "length": 38.1,
+   "success": 100.0
+  },
+  {
+   "update": 39,
+   "frames": 39936,
+   "return": 0.8330468749999999,
+   "length": 46.92,
+   "success": 98.0
+  },
+  {
+   "update": 40,
+   "frames": 40960,
+   "return": 0.827140625,
+   "length": 48.6,
+   "success": 98.0
+  },
+  {
+   "update": 41,
+   "frames": 41984,
+   "return": 0.86753125,
+   "length": 37.68,
+   "success": 100.0
+  },
+  {
+   "update": 42,
+   "frames": 43008,
+   "return": 0.849078125,
+   "length": 42.36,
+   "success": 98.0
+  },
+  {
+   "update": 43,
+   "frames": 44032,
+   "return": 0.8292499999999999,
+   "length": 48.0,
+   "success": 98.0
+  },
+  {
+   "update": 44,
+   "frames": 45056,
+   "return": 0.8573046875,
+   "length": 40.02,
+   "success": 98.0
+  },
+  {
+   "update": 45,
+   "frames": 46080,
+   "return": 0.8785703125,
+   "length": 34.54,
+   "success": 100.0
+  },
+  {
+   "update": 46,
+   "frames": 47104,
+   "return": 0.8506640625,
+   "length": 41.34,
+   "success": 96.0
+  },
+  {
+   "update": 47,
+   "frames": 48128,
+   "return": 0.8633515624999998,
+   "length": 38.3,
+   "success": 98.0
+  },
+  {
+   "update": 48,
+   "frames": 49152,
+   "return": 0.8857109375000001,
+   "length": 31.94,
+   "success": 98.0
+  },
+  {
+   "update": 49,
+   "frames": 50176,
+   "return": 0.8596640625,
+   "length": 38.78,
+   "success": 96.0
+  },
+  {
+   "update": 50,
+   "frames": 51200,
+   "return": 0.83734375,
+   "length": 44.56,
+   "success": 94.0
+  },
+  {
+   "update": 51,
+   "frames": 52224,
+   "return": 0.8681015625,
+   "length": 36.38,
+   "success": 96.0
+  },
+  {
+   "update": 52,
+   "frames": 53248,
+   "return": 0.8640234375,
+   "length": 37.54,
+   "success": 96.0
+  },
+  {
+   "update": 53,
+   "frames": 54272,
+   "return": 0.8821953125,
+   "length": 32.94,
+   "success": 98.0
+  },
+  {
+   "update": 54,
+   "frames": 55296,
+   "return": 0.9070468749999999,
+   "length": 26.44,
+   "success": 100.0
+  },
+  {
+   "update": 55,
+   "frames": 56320,
+   "return": 0.8817734374999999,
+   "length": 33.06,
+   "success": 98.0
+  },
+  {
+   "update": 56,
+   "frames": 57344,
+   "return": 0.8529140625000002,
+   "length": 40.7,
+   "success": 96.0
+  },
+  {
+   "update": 57,
+   "frames": 58368,
+   "return": 0.9049375,
+   "length": 27.04,
+   "success": 100.0
+  },
+  {
+   "update": 58,
+   "frames": 59392,
+   "return": 0.8833906250000001,
+   "length": 32.6,
+   "success": 98.0
+  },
+  {
+   "update": 59,
+   "frames": 60416,
+   "return": 0.8833203124999999,
+   "length": 32.62,
+   "success": 98.0
+  },
+  {
+   "update": 60,
+   "frames": 61440,
+   "return": 0.8355546874999998,
+   "length": 44.5,
+   "success": 92.0
+  },
+  {
+   "update": 61,
+   "frames": 62464,
+   "return": 0.82209375,
+   "length": 47.76,
+   "success": 90.0
+  },
+  {
+   "update": 62,
+   "frames": 63488,
+   "return": 0.8749921875,
+   "length": 34.42,
+   "success": 96.0
+  },
+  {
+   "update": 63,
+   "frames": 64512,
+   "return": 0.8824453124999999,
+   "length": 32.3,
+   "success": 96.0
+  },
+  {
+   "update": 64,
+   "frames": 65536,
+   "return": 0.9160859375,
+   "length": 23.3,
+   "success": 98.0
+  },
+  {
+   "update": 65,
+   "frames": 66560,
+   "return": 0.8623046874999999,
+   "length": 37.46,
+   "success": 94.0
+  },
+  {
+   "update": 66,
+   "frames": 67584,
+   "return": 0.9024453124999999,
+   "length": 27.18,
+   "success": 98.0
+  },
+  {
+   "update": 67,
+   "frames": 68608,
+   "return": 0.908703125,
+   "length": 25.4,
+   "success": 98.0
+  },
+  {
+   "update": 68,
+   "frames": 69632,
+   "return": 0.9169609375000001,
+   "length": 23.62,
+   "success": 100.0
+  },
+  {
+   "update": 69,
+   "frames": 70656,
+   "return": 0.9080703125,
+   "length": 25.58,
+   "success": 98.0
+  },
+  {
+   "update": 70,
+   "frames": 71680,
+   "return": 0.892390625,
+   "length": 30.04,
+   "success": 98.0
+  },
+  {
+   "update": 71,
+   "frames": 72704,
+   "return": 0.8902109375,
+   "length": 30.66,
+   "success": 98.0
+  },
+  {
+   "update": 72,
+   "frames": 73728,
+   "return": 0.8617031250000001,
+   "length": 38.2,
+   "success": 96.0
+  },
+  {
+   "update": 73,
+   "frames": 74752,
+   "return": 0.8362578125,
+   "length": 44.3,
+   "success": 92.0
+  },
+  {
+   "update": 74,
+   "frames": 75776,
+   "return": 0.8330234375000001,
+   "length": 45.22,
+   "success": 92.0
+  },
+  {
+   "update": 75,
+   "frames": 76800,
+   "return": 0.8491562500000002,
+   "length": 41.2,
+   "success": 94.0
+  },
+  {
+   "update": 76,
+   "frames": 77824,
+   "return": 0.860015625,
+   "length": 38.68,
+   "success": 96.0
+  },
+  {
+   "update": 77,
+   "frames": 78848,
+   "return": 0.88690625,
+   "length": 31.6,
+   "success": 98.0
+  },
+  {
+   "update": 78,
+   "frames": 79872,
+   "return": 0.8446953125000001,
+   "length": 41.9,
+   "success": 92.0
+  },
+  {
+   "update": 79,
+   "frames": 80896,
+   "return": 0.85675,
+   "length": 39.04,
+   "success": 94.0
+  },
+  {
+   "update": 80,
+   "frames": 81920,
+   "return": 0.9280703125,
+   "length": 20.46,
+   "success": 100.0
+  },
+  {
+   "update": 81,
+   "frames": 82944,
+   "return": 0.886875,
+   "length": 31.04,
+   "success": 96.0
+  },
+  {
+   "update": 82,
+   "frames": 83968,
+   "return": 0.8807578125,
+   "length": 32.78,
+   "success": 96.0
+  },
+  {
+   "update": 83,
+   "frames": 84992,
+   "return": 0.8534140625,
+   "length": 39.42,
+   "success": 92.0
+  },
+  {
+   "update": 84,
+   "frames": 86016,
+   "return": 0.8453984375,
+   "length": 41.7,
+   "success": 92.0
+  },
+  {
+   "update": 85,
+   "frames": 87040,
+   "return": 0.84490625,
+   "length": 41.84,
+   "success": 92.0
+  },
+  {
+   "update": 86,
+   "frames": 88064,
+   "return": 0.8946406249999999,
+   "length": 29.4,
+   "success": 98.0
+  },
+  {
+   "update": 87,
+   "frames": 89088,
+   "return": 0.9187578124999999,
+   "length": 22.54,
+   "success": 98.0
+  },
+  {
+   "update": 88,
+   "frames": 90112,
+   "return": 0.9082109375,
+   "length": 25.54,
+   "success": 98.0
+  },
+  {
+   "update": 89,
+   "frames": 91136,
+   "return": 0.9200546875000001,
+   "length": 22.74,
+   "success": 100.0
+  },
+  {
+   "update": 90,
+   "frames": 92160,
+   "return": 0.8665937499999999,
+   "length": 36.24,
+   "success": 94.0
+  },
+  {
+   "update": 91,
+   "frames": 93184,
+   "return": 0.8980468750000001,
+   "length": 29.0,
+   "success": 100.0
+  },
+  {
+   "update": 92,
+   "frames": 94208,
+   "return": 0.91446875,
+   "length": 23.76,
+   "success": 98.0
+  },
+  {
+   "update": 93,
+   "frames": 95232,
+   "return": 0.901671875,
+   "length": 27.4,
+   "success": 98.0
+  },
+  {
+   "update": 94,
+   "frames": 96256,
+   "return": 0.8797343749999998,
+   "length": 33.64,
+   "success": 98.0
+  },
+  {
+   "update": 95,
+   "frames": 97280,
+   "return": 0.9189296875,
+   "length": 23.06,
+   "success": 100.0
+  },
+  {
+   "update": 96,
+   "frames": 98304,
+   "return": 0.8832890625,
+   "length": 32.06,
+   "success": 96.0
+  },
+  {
+   "update": 97,
+   "frames": 99328,
+   "return": 0.855625,
+   "length": 39.36,
+   "success": 94.0
+  },
+  {
+   "update": 98,
+   "frames": 100352,
+   "return": 0.9130937499999999,
+   "length": 24.72,
+   "success": 100.0
+  },
+  {
+   "update": 99,
+   "frames": 101376,
+   "return": 0.9144687499999999,
+   "length": 23.76,
+   "success": 98.0
+  },
+  {
+   "update": 100,
+   "frames": 102400,
+   "return": 0.91871875,
+   "length": 23.12,
+   "success": 100.0
+  },
+  {
+   "update": 101,
+   "frames": 103424,
+   "return": 0.9176640625,
+   "length": 23.42,
+   "success": 100.0
+  },
+  {
+   "update": 102,
+   "frames": 104448,
+   "return": 0.8521484374999999,
+   "length": 39.78,
+   "success": 92.0
+  },
+  {
+   "update": 103,
+   "frames": 105472,
+   "return": 0.8673984375,
+   "length": 36.58,
+   "success": 96.0
+  },
+  {
+   "update": 104,
+   "frames": 106496,
+   "return": 0.9314453125,
+   "length": 19.5,
+   "success": 100.0
+  },
+  {
+   "update": 105,
+   "frames": 107520,
+   "return": 0.9169609375000001,
+   "length": 23.62,
+   "success": 100.0
+  },
+  {
+   "update": 106,
+   "frames": 108544,
+   "return": 0.9106718749999999,
+   "length": 24.84,
+   "success": 98.0
+  },
+  {
+   "update": 107,
+   "frames": 109568,
+   "return": 0.9316562500000001,
+   "length": 19.44,
+   "success": 100.0
+  },
+  {
+   "update": 108,
+   "frames": 110592,
+   "return": 0.9298984375000002,
+   "length": 19.94,
+   "success": 100.0
+  },
+  {
+   "update": 109,
+   "frames": 111616,
+   "return": 0.8731328125000001,
+   "length": 34.38,
+   "success": 94.0
+  },
+  {
+   "update": 110,
+   "frames": 112640,
+   "return": 0.8918671874999999,
+   "length": 29.62,
+   "success": 96.0
+  },
+  {
+   "update": 111,
+   "frames": 113664,
+   "return": 0.9201953125,
+   "length": 22.7,
+   "success": 100.0
+  },
+  {
+   "update": 112,
+   "frames": 114688,
+   "return": 0.90321875,
+   "length": 26.96,
+   "success": 98.0
+  },
+  {
+   "update": 113,
+   "frames": 115712,
+   "return": 0.9174218750000002,
+   "length": 22.92,
+   "success": 98.0
+  },
+  {
+   "update": 114,
+   "frames": 116736,
+   "return": 0.9143984374999999,
+   "length": 23.78,
+   "success": 98.0
+  },
+  {
+   "update": 115,
+   "frames": 117760,
+   "return": 0.8659218750000001,
+   "length": 37.0,
+   "success": 96.0
+  },
+  {
+   "update": 116,
+   "frames": 118784,
+   "return": 0.9084218749999998,
+   "length": 25.48,
+   "success": 98.0
+  },
+  {
+   "update": 117,
+   "frames": 119808,
+   "return": 0.9015625000000002,
+   "length": 28.0,
+   "success": 100.0
+  },
+  {
+   "update": 118,
+   "frames": 120832,
+   "return": 0.9079296875000001,
+   "length": 25.62,
+   "success": 98.0
+  },
+  {
+   "update": 119,
+   "frames": 121856,
+   "return": 0.9345390625000001,
+   "length": 18.62,
+   "success": 100.0
+  },
+  {
+   "update": 120,
+   "frames": 122880,
+   "return": 0.923640625,
+   "length": 21.72,
+   "success": 100.0
+  },
+  {
+   "update": 121,
+   "frames": 123904,
+   "return": 0.8997031249999999,
+   "length": 27.96,
+   "success": 98.0
+  },
+  {
+   "update": 122,
+   "frames": 124928,
+   "return": 0.9139375,
+   "length": 24.48,
+   "success": 100.0
+  },
+  {
+   "update": 123,
+   "frames": 125952,
+   "return": 0.9262109375,
+   "length": 20.42,
+   "success": 98.0
+  },
+  {
+   "update": 124,
+   "frames": 126976,
+   "return": 0.9205859375,
+   "length": 22.02,
+   "success": 98.0
+  },
+  {
+   "update": 125,
+   "frames": 128000,
+   "return": 0.9257500000000001,
+   "length": 21.12,
+   "success": 100.0
+  },
+  {
+   "update": 126,
+   "frames": 129024,
+   "return": 0.9353125,
+   "length": 18.4,
+   "success": 100.0
+  },
+  {
+   "update": 127,
+   "frames": 130048,
+   "return": 0.9243437499999999,
+   "length": 21.52,
+   "success": 100.0
+  },
+  {
+   "update": 128,
+   "frames": 131072,
+   "return": 0.877,
+   "length": 33.28,
+   "success": 94.0
+  },
+  {
+   "update": 129,
+   "frames": 132096,
+   "return": 0.938546875,
+   "length": 17.48,
+   "success": 100.0
+  },
+  {
+   "update": 130,
+   "frames": 133120,
+   "return": 0.9280703125,
+   "length": 20.46,
+   "success": 100.0
+  },
+  {
+   "update": 131,
+   "frames": 134144,
+   "return": 0.897875,
+   "length": 28.48,
+   "success": 98.0
+  },
+  {
+   "update": 132,
+   "frames": 135168,
+   "return": 0.9038203124999998,
+   "length": 26.22,
+   "success": 96.0
+  },
+  {
+   "update": 133,
+   "frames": 136192,
+   "return": 0.92121875,
+   "length": 21.84,
+   "success": 98.0
+  },
+  {
+   "update": 134,
+   "frames": 137216,
+   "return": 0.9431171875,
+   "length": 16.18,
+   "success": 100.0
+  },
+  {
+   "update": 135,
+   "frames": 138240,
+   "return": 0.8979453124999999,
+   "length": 28.46,
+   "success": 98.0
+  },
+  {
+   "update": 136,
+   "frames": 139264,
+   "return": 0.9186484374999999,
+   "length": 23.14,
+   "success": 100.0
+  },
+  {
+   "update": 137,
+   "frames": 140288,
+   "return": 0.92096875,
+   "length": 22.48,
+   "success": 100.0
+  },
+  {
+   "update": 138,
+   "frames": 141312,
+   "return": 0.91390625,
+   "length": 23.92,
+   "success": 98.0
+  },
+  {
+   "update": 139,
+   "frames": 142336,
+   "return": 0.9370703124999998,
+   "length": 17.9,
+   "success": 100.0
+  },
+  {
+   "update": 140,
+   "frames": 143360,
+   "return": 0.933484375,
+   "length": 18.92,
+   "success": 100.0
+  },
+  {
+   "update": 141,
+   "frames": 144384,
+   "return": 0.9171015625,
+   "length": 23.58,
+   "success": 100.0
+  },
+  {
+   "update": 142,
+   "frames": 145408,
+   "return": 0.8816015625,
+   "length": 32.54,
+   "success": 96.0
+  },
+  {
+   "update": 143,
+   "frames": 146432,
+   "return": 0.9336249999999998,
+   "length": 18.88,
+   "success": 100.0
+  },
+  {
+   "update": 144,
+   "frames": 147456,
+   "return": 0.9331328124999999,
+   "length": 19.02,
+   "success": 100.0
+  },
+  {
+   "update": 145,
+   "frames": 148480,
+   "return": 0.9363671875,
+   "length": 18.1,
+   "success": 100.0
+  },
+  {
+   "update": 146,
+   "frames": 149504,
+   "return": 0.9003046875000003,
+   "length": 27.22,
+   "success": 96.0
+  },
+  {
+   "update": 147,
+   "frames": 150528,
+   "return": 0.9078984375,
+   "length": 25.06,
+   "success": 96.0
+  },
+  {
+   "update": 148,
+   "frames": 151552,
+   "return": 0.926,
+   "length": 20.48,
+   "success": 98.0
+  },
+  {
+   "update": 149,
+   "frames": 152576,
+   "return": 0.9191093749999999,
+   "length": 22.44,
+   "success": 98.0
+  },
+  {
+   "update": 150,
+   "frames": 153600,
+   "return": 0.8865234375,
+   "length": 31.14,
+   "success": 96.0
+  },
+  {
+   "update": 151,
+   "frames": 154624,
+   "return": 0.9238203125,
+   "length": 21.1,
+   "success": 98.0
+  },
+  {
+   "update": 152,
+   "frames": 155648,
+   "return": 0.9184062499999999,
+   "length": 22.64,
+   "success": 98.0
+  },
+  {
+   "update": 153,
+   "frames": 156672,
+   "return": 0.9328515625,
+   "length": 19.1,
+   "success": 100.0
+  },
+  {
+   "update": 154,
+   "frames": 157696,
+   "return": 0.9210078124999999,
+   "length": 21.9,
+   "success": 98.0
+  },
+  {
+   "update": 155,
+   "frames": 158720,
+   "return": 0.9431171875,
+   "length": 16.18,
+   "success": 100.0
+  },
+  {
+   "update": 156,
+   "frames": 159744,
+   "return": 0.93671875,
+   "length": 18.0,
+   "success": 100.0
+  },
+  {
+   "update": 157,
+   "frames": 160768,
+   "return": 0.9178750000000001,
+   "length": 23.36,
+   "success": 100.0
+  },
+  {
+   "update": 158,
+   "frames": 161792,
+   "return": 0.9019531249999999,
+   "length": 27.32,
+   "success": 98.0
+  },
+  {
+   "update": 159,
+   "frames": 162816,
+   "return": 0.9336249999999999,
+   "length": 18.88,
+   "success": 100.0
+  },
+  {
+   "update": 160,
+   "frames": 163840,
+   "return": 0.9407265625000001,
+   "length": 16.86,
+   "success": 100.0
+  },
+  {
+   "update": 161,
+   "frames": 164864,
+   "return": 0.9233984375,
+   "length": 21.22,
+   "success": 98.0
+  },
+  {
+   "update": 162,
+   "frames": 165888,
+   "return": 0.9505703124999999,
+   "length": 14.06,
+   "success": 100.0
+  },
+  {
+   "update": 163,
+   "frames": 166912,
+   "return": 0.9183671875,
+   "length": 23.22,
+   "success": 100.0
+  },
+  {
+   "update": 164,
+   "frames": 167936,
+   "return": 0.90971875,
+   "length": 25.68,
+   "success": 100.0
+  },
+  {
+   "update": 165,
+   "frames": 168960,
+   "return": 0.9346796875,
+   "length": 18.58,
+   "success": 100.0
+  },
+  {
+   "update": 166,
+   "frames": 169984,
+   "return": 0.9308828125,
+   "length": 19.66,
+   "success": 100.0
+  },
+  {
+   "update": 167,
+   "frames": 171008,
+   "return": 0.9356640625000001,
+   "length": 18.3,
+   "success": 100.0
+  },
+  {
+   "update": 168,
+   "frames": 172032,
+   "return": 0.9411484375000001,
+   "length": 16.74,
+   "success": 100.0
+  },
+  {
+   "update": 169,
+   "frames": 173056,
+   "return": 0.949796875,
+   "length": 14.28,
+   "success": 100.0
+  },
+  {
+   "update": 170,
+   "frames": 174080,
+   "return": 0.9288437500000001,
+   "length": 20.24,
+   "success": 100.0
+  },
+  {
+   "update": 171,
+   "frames": 175104,
+   "return": 0.9227265624999998,
+   "length": 21.98,
+   "success": 100.0
+  },
+  {
+   "update": 172,
+   "frames": 176128,
+   "return": 0.9242734375,
+   "length": 21.54,
+   "success": 100.0
+  },
+  {
+   "update": 173,
+   "frames": 177152,
+   "return": 0.8735781250000001,
+   "length": 35.96,
+   "success": 100.0
+  },
+  {
+   "update": 174,
+   "frames": 178176,
+   "return": 0.9154843749999998,
+   "length": 24.04,
+   "success": 100.0
+  },
+  {
+   "update": 175,
+   "frames": 179200,
+   "return": 0.9291953125000001,
+   "length": 20.14,
+   "success": 100.0
+  },
+  {
+   "update": 176,
+   "frames": 180224,
+   "return": 0.938265625,
+   "length": 17.56,
+   "success": 100.0
+  },
+  {
+   "update": 177,
+   "frames": 181248,
+   "return": 0.9114453125,
+   "length": 24.62,
+   "success": 98.0
+  },
+  {
+   "update": 178,
+   "frames": 182272,
+   "return": 0.9055781250000001,
+   "length": 25.72,
+   "success": 96.0
+  },
+  {
+   "update": 179,
+   "frames": 183296,
+   "return": 0.94853125,
+   "length": 14.64,
+   "success": 100.0
+  },
+  {
+   "update": 180,
+   "frames": 184320,
+   "return": 0.9219921875,
+   "length": 21.62,
+   "success": 98.0
+  },
+  {
+   "update": 181,
+   "frames": 185344,
+   "return": 0.9362968749999999,
+   "length": 18.12,
+   "success": 100.0
+  },
+  {
+   "update": 182,
+   "frames": 186368,
+   "return": 0.94571875,
+   "length": 15.44,
+   "success": 100.0
+  },
+  {
+   "update": 183,
+   "frames": 187392,
+   "return": 0.9422734375,
+   "length": 16.42,
+   "success": 100.0
+  },
+  {
+   "update": 184,
+   "frames": 188416,
+   "return": 0.9426953124999998,
+   "length": 16.3,
+   "success": 100.0
+  },
+  {
+   "update": 185,
+   "frames": 189440,
+   "return": 0.9493046875000002,
+   "length": 14.42,
+   "success": 100.0
+  },
+  {
+   "update": 186,
+   "frames": 190464,
+   "return": 0.938828125,
+   "length": 17.4,
+   "success": 100.0
+  },
+  {
+   "update": 187,
+   "frames": 191488,
+   "return": 0.9441015625,
+   "length": 15.9,
+   "success": 100.0
+  },
+  {
+   "update": 188,
+   "frames": 192512,
+   "return": 0.9448750000000001,
+   "length": 15.68,
+   "success": 100.0
+  },
+  {
+   "update": 189,
+   "frames": 193536,
+   "return": 0.9325,
+   "length": 19.2,
+   "success": 100.0
+  },
+  {
+   "update": 190,
+   "frames": 194560,
+   "return": 0.9239609375000001,
+   "length": 21.06,
+   "success": 98.0
+  },
+  {
+   "update": 191,
+   "frames": 195584,
+   "return": 0.9321484375000001,
+   "length": 19.3,
+   "success": 100.0
+  },
+  {
+   "update": 192,
+   "frames": 196608,
+   "return": 0.9478984375,
+   "length": 14.82,
+   "success": 100.0
+  },
+  {
+   "update": 193,
+   "frames": 197632,
+   "return": 0.9540156249999998,
+   "length": 13.08,
+   "success": 100.0
+  },
+  {
+   "update": 194,
+   "frames": 198656,
+   "return": 0.9077578125,
+   "length": 25.1,
+   "success": 96.0
+  },
+  {
+   "update": 195,
+   "frames": 199680,
+   "return": 0.9421328125000001,
+   "length": 16.46,
+   "success": 100.0
+  }
+ ],
+ "eval": {
+  "greedy": {
+   "MiniGrid-Empty-5x5-v0": {
+    "env": "MiniGrid-Empty-5x5-v0",
+    "native_max_steps": 100,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 100
+     }
+    ]
+   },
+   "MiniGrid-Empty-8x8-v0": {
+    "env": "MiniGrid-Empty-8x8-v0",
+    "native_max_steps": 256,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 256
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 256
+     }
+    ]
+   },
+   "MiniGrid-Empty-16x16-v0": {
+    "env": "MiniGrid-Empty-16x16-v0",
+    "native_max_steps": 1024,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 1024
+     }
+    ]
+   },
+   "MiniGrid-DoorKey-5x5-v0": {
+    "env": "MiniGrid-DoorKey-5x5-v0",
+    "native_max_steps": 250,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 250
+     }
+    ]
+   },
+   "MiniGrid-DoorKey-6x6-v0": {
+    "env": "MiniGrid-DoorKey-6x6-v0",
+    "native_max_steps": 360,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 360
+     }
+    ]
+   },
+   "MiniGrid-DoorKey-8x8-v0": {
+    "env": "MiniGrid-DoorKey-8x8-v0",
+    "native_max_steps": 640,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 640
+     }
+    ]
+   },
+   "MiniGrid-Unlock-v0": {
+    "env": "MiniGrid-Unlock-v0",
+    "native_max_steps": 288,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 288
+     }
+    ]
+   },
+   "MiniGrid-SimpleCrossingS9N1-v0": {
+    "env": "MiniGrid-SimpleCrossingS9N1-v0",
+    "native_max_steps": 324,
+    "n_episodes": 50,
+    "n_success": 1,
+    "success_rate": 2.0,
+    "mean_steps_success": 13.0,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 336,
+      "success": true,
+      "steps": 13
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 324
+     }
+    ]
+   },
+   "MiniGrid-FourRooms-v0": {
+    "env": "MiniGrid-FourRooms-v0",
+    "native_max_steps": 100,
+    "n_episodes": 50,
+    "n_success": 1,
+    "success_rate": 2.0,
+    "mean_steps_success": 3.0,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 326,
+      "success": true,
+      "steps": 3
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 100
+     }
+    ]
+   }
+  },
+  "sampled": {
+   "MiniGrid-Empty-5x5-v0": {
+    "env": "MiniGrid-Empty-5x5-v0",
+    "native_max_steps": 100,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 100
+     }
+    ]
+   },
+   "MiniGrid-Empty-8x8-v0": {
+    "env": "MiniGrid-Empty-8x8-v0",
+    "native_max_steps": 256,
+    "n_episodes": 50,
+    "n_success": 50,
+    "success_rate": 100.0,
+    "mean_steps_success": 14.98,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": true,
+      "steps": 42
+     },
+     {
+      "seed": 301,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 302,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 303,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 304,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 305,
+      "success": true,
+      "steps": 13
+     },
+     {
+      "seed": 306,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 307,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 308,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 309,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 310,
+      "success": true,
+      "steps": 16
+     },
+     {
+      "seed": 311,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 312,
+      "success": true,
+      "steps": 13
+     },
+     {
+      "seed": 313,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 314,
+      "success": true,
+      "steps": 21
+     },
+     {
+      "seed": 315,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 316,
+      "success": true,
+      "steps": 14
+     },
+     {
+      "seed": 317,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 318,
+      "success": true,
+      "steps": 21
+     },
+     {
+      "seed": 319,
+      "success": true,
+      "steps": 14
+     },
+     {
+      "seed": 320,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 321,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 322,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 323,
+      "success": true,
+      "steps": 57
+     },
+     {
+      "seed": 324,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 325,
+      "success": true,
+      "steps": 30
+     },
+     {
+      "seed": 326,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 327,
+      "success": true,
+      "steps": 38
+     },
+     {
+      "seed": 328,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 329,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 330,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 331,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 332,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 333,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 334,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 335,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 336,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 337,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 338,
+      "success": true,
+      "steps": 19
+     },
+     {
+      "seed": 339,
+      "success": true,
+      "steps": 19
+     },
+     {
+      "seed": 340,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 341,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 342,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 343,
+      "success": true,
+      "steps": 13
+     },
+     {
+      "seed": 344,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 345,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 346,
+      "success": true,
+      "steps": 12
+     },
+     {
+      "seed": 347,
+      "success": true,
+      "steps": 18
+     },
+     {
+      "seed": 348,
+      "success": true,
+      "steps": 11
+     },
+     {
+      "seed": 349,
+      "success": true,
+      "steps": 13
+     }
+    ]
+   },
+   "MiniGrid-Empty-16x16-v0": {
+    "env": "MiniGrid-Empty-16x16-v0",
+    "native_max_steps": 1024,
+    "n_episodes": 50,
+    "n_success": 46,
+    "success_rate": 92.0,
+    "mean_steps_success": 116.52173913043478,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": true,
+      "steps": 93
+     },
+     {
+      "seed": 301,
+      "success": true,
+      "steps": 58
+     },
+     {
+      "seed": 302,
+      "success": true,
+      "steps": 122
+     },
+     {
+      "seed": 303,
+      "success": true,
+      "steps": 92
+     },
+     {
+      "seed": 304,
+      "success": true,
+      "steps": 62
+     },
+     {
+      "seed": 305,
+      "success": true,
+      "steps": 78
+     },
+     {
+      "seed": 306,
+      "success": true,
+      "steps": 63
+     },
+     {
+      "seed": 307,
+      "success": true,
+      "steps": 34
+     },
+     {
+      "seed": 308,
+      "success": true,
+      "steps": 30
+     },
+     {
+      "seed": 309,
+      "success": true,
+      "steps": 991
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 311,
+      "success": true,
+      "steps": 116
+     },
+     {
+      "seed": 312,
+      "success": true,
+      "steps": 33
+     },
+     {
+      "seed": 313,
+      "success": true,
+      "steps": 84
+     },
+     {
+      "seed": 314,
+      "success": true,
+      "steps": 38
+     },
+     {
+      "seed": 315,
+      "success": true,
+      "steps": 110
+     },
+     {
+      "seed": 316,
+      "success": true,
+      "steps": 91
+     },
+     {
+      "seed": 317,
+      "success": true,
+      "steps": 39
+     },
+     {
+      "seed": 318,
+      "success": true,
+      "steps": 155
+     },
+     {
+      "seed": 319,
+      "success": true,
+      "steps": 27
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 321,
+      "success": true,
+      "steps": 78
+     },
+     {
+      "seed": 322,
+      "success": true,
+      "steps": 43
+     },
+     {
+      "seed": 323,
+      "success": true,
+      "steps": 30
+     },
+     {
+      "seed": 324,
+      "success": true,
+      "steps": 29
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 1024
+     },
+     {
+      "seed": 327,
+      "success": true,
+      "steps": 67
+     },
+     {
+      "seed": 328,
+      "success": true,
+      "steps": 63
+     },
+     {
+      "seed": 329,
+      "success": true,
+      "steps": 42
+     },
+     {
+      "seed": 330,
+      "success": true,
+      "steps": 109
+     },
+     {
+      "seed": 331,
+      "success": true,
+      "steps": 27
+     },
+     {
+      "seed": 332,
+      "success": true,
+      "steps": 63
+     },
+     {
+      "seed": 333,
+      "success": true,
+      "steps": 125
+     },
+     {
+      "seed": 334,
+      "success": true,
+      "steps": 86
+     },
+     {
+      "seed": 335,
+      "success": true,
+      "steps": 33
+     },
+     {
+      "seed": 336,
+      "success": true,
+      "steps": 28
+     },
+     {
+      "seed": 337,
+      "success": true,
+      "steps": 188
+     },
+     {
+      "seed": 338,
+      "success": true,
+      "steps": 267
+     },
+     {
+      "seed": 339,
+      "success": true,
+      "steps": 39
+     },
+     {
+      "seed": 340,
+      "success": true,
+      "steps": 336
+     },
+     {
+      "seed": 341,
+      "success": true,
+      "steps": 27
+     },
+     {
+      "seed": 342,
+      "success": true,
+      "steps": 221
+     },
+     {
+      "seed": 343,
+      "success": true,
+      "steps": 141
+     },
+     {
+      "seed": 344,
+      "success": true,
+      "steps": 35
+     },
+     {
+      "seed": 345,
+      "success": true,
+      "steps": 37
+     },
+     {
+      "seed": 346,
+      "success": true,
+      "steps": 187
+     },
+     {
+      "seed": 347,
+      "success": true,
+      "steps": 331
+     },
+     {
+      "seed": 348,
+      "success": true,
+      "steps": 385
+     },
+     {
+      "seed": 349,
+      "success": true,
+      "steps": 27
+     }
+    ]
+   },
+   "MiniGrid-DoorKey-5x5-v0": {
+    "env": "MiniGrid-DoorKey-5x5-v0",
+    "native_max_steps": 250,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 250
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 250
+     }
+    ]
+   },
+   "MiniGrid-DoorKey-6x6-v0": {
+    "env": "MiniGrid-DoorKey-6x6-v0",
+    "native_max_steps": 360,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 360
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 360
+     }
+    ]
+   },
+   "MiniGrid-DoorKey-8x8-v0": {
+    "env": "MiniGrid-DoorKey-8x8-v0",
+    "native_max_steps": 640,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 640
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 640
+     }
+    ]
+   },
+   "MiniGrid-Unlock-v0": {
+    "env": "MiniGrid-Unlock-v0",
+    "native_max_steps": 288,
+    "n_episodes": 50,
+    "n_success": 0,
+    "success_rate": 0.0,
+    "mean_steps_success": null,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 288
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 288
+     }
+    ]
+   },
+   "MiniGrid-SimpleCrossingS9N1-v0": {
+    "env": "MiniGrid-SimpleCrossingS9N1-v0",
+    "native_max_steps": 324,
+    "n_episodes": 50,
+    "n_success": 3,
+    "success_rate": 6.0,
+    "mean_steps_success": 13.0,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 326,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 329,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 333,
+      "success": true,
+      "steps": 13
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 336,
+      "success": true,
+      "steps": 13
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 346,
+      "success": true,
+      "steps": 13
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 324
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 324
+     }
+    ]
+   },
+   "MiniGrid-FourRooms-v0": {
+    "env": "MiniGrid-FourRooms-v0",
+    "native_max_steps": 100,
+    "n_episodes": 50,
+    "n_success": 2,
+    "success_rate": 4.0,
+    "mean_steps_success": 50.0,
+    "episodes": [
+     {
+      "seed": 300,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 301,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 302,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 303,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 304,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 305,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 306,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 307,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 308,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 309,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 310,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 311,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 312,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 313,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 314,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 315,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 316,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 317,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 318,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 319,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 320,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 321,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 322,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 323,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 324,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 325,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 326,
+      "success": true,
+      "steps": 3
+     },
+     {
+      "seed": 327,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 328,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 329,
+      "success": true,
+      "steps": 97
+     },
+     {
+      "seed": 330,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 331,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 332,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 333,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 334,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 335,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 336,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 337,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 338,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 339,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 340,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 341,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 342,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 343,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 344,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 345,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 346,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 347,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 348,
+      "success": false,
+      "steps": 100
+     },
+     {
+      "seed": 349,
+      "success": false,
+      "steps": 100
+     }
+    ]
+   }
+  }
+ }
+}
