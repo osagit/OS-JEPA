@@ -24,7 +24,7 @@ Official code, verified results, paper source, and interactive showcase for:
 We decouple compact latent prediction, learned motor reflexes (ACS2-ego), and episodic subgoal planning in MiniGrid, training exclusively in empty rooms with no demonstrations, no hand-coded navigation rules, and no test-time weight updates. On five fresh training seeds evaluated under preregistered criteria, the reference agent achieves 100% zero-shot success across all eight non-FourRooms tasks and 64.0% (symbolic) / 66.8% (RGB) on FourRooms, while never querying the forward predictor at control time.
 
 - **Paper (PDF):** [`paper/main.pdf`](paper/main.pdf)
-- **Interactive Showcase:** [`docs/index.html`](docs/index.html) (open locally in any browser), or [https://osagit.github.io/OS-JEPA/](https://osagit.github.io/OS-JEPA/) once GitHub Pages is enabled on `/docs`
+- **Interactive Showcase:** [`docs/index.html`](docs/index.html) (open locally in any browser), or [https://osagit.github.io/OS-JEPA/](https://osagit.github.io/OS-JEPA/)
 
 ## Key Results (Fresh Seeds 5 to 9, 50 Episodes per Seed)
 
@@ -136,4 +136,4 @@ python experiments/E12_spatial_minigrid/duel_predictors.py
 ## License
 
 - **Code:** Licensed under [CC BY-NC 4.0](LICENSE) (Copyright 2026 Olivier Sagit): free for research and non-commercial use with attribution; commercial use requires permission from Olivier Sagit (olivier.sagit@gmail.com).
-- **Paper text and figures (`paper/`):** Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Paper text and figures (`paper/`):** Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), as on the [Zenodo preprint](https://doi.org/10.5281/zenodo.25789673).
